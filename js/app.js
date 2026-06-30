@@ -64,16 +64,15 @@ function createBookCard(book) {
         linksHTML += `</div>`;
     }
 
+    // Use real cover image if available, fallback to gradient
+    const coverHTML = book.cover 
+        ? `<img src="${book.cover}" alt="${book.title}" onerror="this.parentElement.innerHTML='<div class=\\'book-cover-placeholder\\' style=\\'background:linear-gradient(135deg,${book.color},${book.color}cc)\\'><i class=\\'fas fa-book\\'></i><span class=\\'cover-title\\'>${book.title}</span><span class=\\'cover-author\\'>${book.author}</span></div>'">`
+        : `<div class="book-cover-placeholder" style="background:linear-gradient(135deg,${book.color},${book.color}cc)"><i class="fas fa-book"></i><span class="cover-title">${book.title}</span><span class="cover-author">${book.author}</span></div>`;
+
     return `
         <div class="book-card" data-id="${book.id}" data-category="${book.category}">
             <div class="book-cover">
-                <div class="book-cover-art" style="background: linear-gradient(135deg, ${book.color}, ${book.color}cc)">
-                    <div class="cover-pattern"></div>
-                    <div class="cover-content">
-                        <span class="cover-title">${book.title}</span>
-                        <span class="cover-author">${book.author}</span>
-                    </div>
-                </div>
+                ${coverHTML}
                 ${badgeHTML}
                 <div class="book-actions">
                     <button class="book-action-btn btn-read" onclick="openReader(${book.id})">

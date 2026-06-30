@@ -90,16 +90,79 @@ document.addEventListener('DOMContentLoaded', async () => {
 function setupUploadZone() {
     const zone = document.getElementById('uploadZone');
     const input = document.getElementById('fileInput');
+    const folderInput = document.getElementById('folderInput');
     
     zone.addEventListener('click', () => input.click());
     zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('dragover'); });
     zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
     zone.addEventListener('drop', (e) => { 
         e.preventDefault(); 
-        zone.classList.remove('dragover'); 
-        handleFiles(e.dataTransfer.files); 
+        zone.classList.remove('dragover');
+        // Handle folder drops via DataTransferItem API
+        if (e.dataTransfer.items && e.dataTransfer.items.length > 0) {
+            handleDropItems(e.dataTransfer.items);
+        } else {
+            handleFiles(e.dataTransfer.files);
+        }
     });
     input.addEventListener('change', (e) => { handleFiles(e.target.files); input.value = ''; });
+    // Folder input handler
+    if (folderInput) {
+        folderInput.addEventListener('change', (e) => { handleFiles(e.target.files); folderInput.value = ''; });
+    }
+}
+
+// Handle drag-and-drop items (supports folders)
+async function handleDropItems(items) {
+    const entries = [];
+    for (let i = 0; i < items.length; i++) {
+        const entry = items[i].webkitGetAsEntry ? items[i].webkitGetAsEntry() : null;
+        if (entry) {
+            entries.push(entry);
+        }
+    }
+    if (entries.length > 0) {
+        showToast('Scanning folder for books...', 'info');
+        const allFiles = await readAllEntries(entries);
+        await handleFiles(allFiles);
+    } else {
+        // Fallback: treat as regular files
+        const files = [];
+        for (let i = 0; i < items.length; i++) {
+            const file = items[i].getAsFile();
+            if (file) files.push(file);
+        }
+        await handleFiles(files);
+    }
+}
+
+// Recursively read all files from folder entries
+async function readAllEntries(entries) {
+    const files = [];
+    for (const entry of entries) {
+        if (entry.isFile) {
+            const file = await new Promise((resolve, reject) => {
+                entry.file(resolve, reject);
+            });
+            files.push(file);
+        } else if (entry.isDirectory) {
+            const dirReader = entry.createReader();
+            const childEntries = await new Promise((resolve) => {
+                const results = [];
+                const readBatch = () => {
+                    dirReader.readEntries((batch) => {
+                        if (batch.length === 0) { resolve(results); return; }
+                        results.push(...batch);
+                        readBatch(); // Keep reading until empty (Chrome reads in batches of 100)
+                    });
+                };
+                readBatch();
+            });
+            const childFiles = await readAllEntries(childEntries);
+            files.push(...childFiles);
+        }
+    }
+    return files;
 }
 
 async function handleFiles(files) {
