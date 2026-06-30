@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Books - Upload & Read - MindShelf</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/upload.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="upload-nav">
+        <a href="../index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            <span>Library</span>
+        </a>
+        <h2><i class="fas fa-cloud-upload-alt"></i> My Personal Books</h2>
+        <div class="storage-info">
+            <span id="storageUsed">0 MB</span> used
+        </div>
+    </nav>
+
+    <main class="upload-main">
+        <!-- Upload Section -->
+        <section class="upload-section">
+            <div class="upload-zone" id="uploadZone">
+                <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <h3>Drop your books here</h3>
+                <p>or click to browse files</p>
+                <p class="upload-formats">Supports: PDF, EPUB, TXT</p>
+                <input type="file" id="fileInput" multiple accept=".pdf,.epub,.txt" hidden>
+            </div>
+            <div class="upload-info-box">
+                <i class="fas fa-info-circle"></i>
+                <div>
+                    <strong>Your books stay private</strong>
+                    <p>Files are stored in your browser only. No one else can see them. You can read them anytime without internet.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- My Uploaded Books Grid -->
+        <section class="my-books-section">
+            <div class="my-books-header">
+                <h3><i class="fas fa-book"></i> My Uploaded Books (<span id="bookCount">0</span>)</h3>
+                <div class="my-books-actions">
+                    <button class="action-btn" onclick="exportAllBooks()">
+                        <i class="fas fa-download"></i> Export All
+                    </button>
+                    <button class="action-btn danger" onclick="clearAllBooks()">
+                        <i class="fas fa-trash"></i> Clear All
+                    </button>
+                </div>
+            </div>
+            <div class="my-books-grid" id="myBooksGrid">
+                <!-- Dynamic content -->
+            </div>
+            <div class="empty-state" id="emptyState">
+                <i class="fas fa-book-open"></i>
+                <h3>No books uploaded yet</h3>
+                <p>Drag and drop your PDF, EPUB, or TXT files above to start building your personal library.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- PDF Reader Modal -->
+    <div class="reader-modal" id="readerModal">
+        <div class="reader-modal-nav">
+            <button onclick="closeReaderModal()"><i class="fas fa-arrow-left"></i> Back</button>
+            <span id="readerModalTitle">Book Title</span>
+            <button onclick="toggleFullscreen()"><i class="fas fa-expand"></i></button>
+        </div>
+        <div class="reader-modal-content" id="readerModalContent">
+            <!-- PDF iframe or text content -->
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="uploadToast">
+        <i class="fas fa-check-circle"></i>
+        <span id="uploadToastMsg">Book uploaded!</span>
+    </div>
+
+    <script src="../js/upload.js"></script>
+</body>
+</html>
