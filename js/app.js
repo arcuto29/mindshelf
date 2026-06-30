@@ -59,8 +59,9 @@ function createBookCard(book) {
     if (book.links) {
         linksHTML = `<div class="book-external-links">`;
         if (book.links.buy) linksHTML += `<a href="${book.links.buy}" target="_blank" class="ext-link" title="Buy on Amazon"><i class="fas fa-shopping-cart"></i></a>`;
-        if (book.links.borrow) linksHTML += `<a href="${book.links.borrow}" target="_blank" class="ext-link" title="Borrow from Open Library"><i class="fas fa-university"></i></a>`;
-        if (book.links.audioFree) linksHTML += `<a href="${book.links.audioFree}" target="_blank" class="ext-link ext-link-audio" title="Free Audiobook on Librivox"><i class="fas fa-headphones"></i></a>`;
+        if (book.links.borrow) linksHTML += `<a href="${book.links.borrow}" target="_blank" class="ext-link" title="Find on Archive.org"><i class="fas fa-archive"></i></a>`;
+        if (book.links.audioFree) linksHTML += `<a href="${book.links.audioFree}" target="_blank" class="ext-link ext-link-audio" title="Free Audiobook on YouTube"><i class="fas fa-headphones"></i></a>`;
+        if (book.links.readFree) linksHTML += `<a href="${book.links.readFree}" target="_blank" class="ext-link" title="Read Free Online"><i class="fas fa-book-reader"></i></a>`;
         linksHTML += `</div>`;
     }
 

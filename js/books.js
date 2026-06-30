@@ -29,9 +29,9 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/0449214923-L.jpg",
         links: {
             buy: "https://www.amazon.com/Think-Grow-Rich-Napoleon-Hill/dp/0449214923",
-            borrow: "https://openlibrary.org/isbn/0449214923",
-            audioFree: "https://librivox.org/think-and-grow-rich-by-napoleon-hill/",
-            gutenberg: "https://www.gutenberg.org/ebooks/60093"
+            borrow: "https://archive.org/search?query=think+and+grow+rich+napoleon+hill",
+            audioFree: "https://www.youtube.com/results?search_query=think+and+grow+rich+full+audiobook",
+            readFree: "https://www.gutenberg.org/ebooks/60093"
         },
         chapters: []
     },
@@ -51,9 +51,9 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/1599869772-L.jpg",
         links: {
             buy: "https://www.amazon.com/Art-War-Sun-Tzu/dp/1599869772",
-            borrow: "https://openlibrary.org/isbn/1599869772",
-            audioFree: "https://librivox.org/the-art-of-war-by-sun-tzu/",
-            gutenberg: "https://www.gutenberg.org/ebooks/132"
+            borrow: "https://archive.org/search?query=art+of+war+sun+tzu",
+            audioFree: "https://www.youtube.com/results?search_query=the+art+of+war+sun+tzu+full+audiobook",
+            readFree: "https://www.gutenberg.org/ebooks/132"
         },
         chapters: []
     },
@@ -73,9 +73,9 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/1505339111-L.jpg",
         links: {
             buy: "https://www.amazon.com/Richest-Man-Babylon-George-Clason/dp/1505339111",
-            borrow: "https://openlibrary.org/isbn/1505339111",
-            audioFree: "https://librivox.org/the-richest-man-in-babylon-by-george-s-clason/",
-            gutenberg: ""
+            borrow: "https://archive.org/search?query=richest+man+in+babylon",
+            audioFree: "https://www.youtube.com/results?search_query=the+richest+man+in+babylon+full+audiobook",
+            readFree: "https://archive.org/search?query=richest+man+in+babylon&and[]=mediatype%3A%22texts%22"
         },
         chapters: []
     },
@@ -103,9 +103,9 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/0735211299-L.jpg",
         links: {
             buy: "https://www.amazon.com/Atomic-Habits-Proven-Build-Break/dp/0735211299",
-            borrow: "https://openlibrary.org/isbn/0735211299",
-            audioFree: "",
-            official: "https://jamesclear.com/atomic-habits"
+            borrow: "https://archive.org/search?query=atomic+habits+james+clear",
+            audioFree: "https://www.youtube.com/results?search_query=atomic+habits+full+audiobook",
+            readFree: ""
         },
         chapters: []
     },
@@ -125,9 +125,9 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/0345472322-L.jpg",
         links: {
             buy: "https://www.amazon.com/Mindset-Psychology-Carol-S-Dweck/dp/0345472322",
-            borrow: "https://openlibrary.org/isbn/0345472322",
-            audioFree: "",
-            official: ""
+            borrow: "https://archive.org/search?query=mindset+carol+dweck",
+            audioFree: "https://www.youtube.com/results?search_query=mindset+carol+dweck+full+audiobook",
+            readFree: ""
         },
         chapters: []
     },
@@ -147,9 +147,9 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/0735204551-L.jpg",
         links: {
             buy: "https://www.amazon.com/Power-Your-Subconscious-Mind/dp/0735204551",
-            borrow: "https://openlibrary.org/isbn/0735204551",
-            audioFree: "",
-            official: ""
+            borrow: "https://archive.org/search?query=power+of+your+subconscious+mind",
+            audioFree: "https://www.youtube.com/results?search_query=power+of+your+subconscious+mind+full+audiobook",
+            readFree: ""
         },
         chapters: []
     },
@@ -169,9 +169,9 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/1982137274-L.jpg",
         links: {
             buy: "https://www.amazon.com/Habits-Highly-Effective-People-Powerful/dp/1982137274",
-            borrow: "https://openlibrary.org/isbn/1982137274",
-            audioFree: "",
-            official: "https://www.franklincovey.com/the-7-habits/"
+            borrow: "https://archive.org/search?query=7+habits+highly+effective+people",
+            audioFree: "https://www.youtube.com/results?search_query=7+habits+of+highly+effective+people+full+audiobook",
+            readFree: ""
         },
         chapters: []
     },
@@ -191,9 +191,9 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/1544512287-L.jpg",
         links: {
             buy: "https://www.amazon.com/Cant-Hurt-Me-Master-Your/dp/1544512287",
-            borrow: "https://openlibrary.org/isbn/1544512287",
-            audioFree: "",
-            official: "https://davidgoggins.com/"
+            borrow: "https://archive.org/search?query=cant+hurt+me+david+goggins",
+            audioFree: "https://www.youtube.com/results?search_query=cant+hurt+me+david+goggins+full+audiobook",
+            readFree: ""
         },
         chapters: []
     },
@@ -215,9 +215,9 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/1612681131-L.jpg",
         links: {
             buy: "https://www.amazon.com/Rich-Dad-Poor-Teach-Middle/dp/1612681131",
-            borrow: "https://openlibrary.org/isbn/1612681131",
-            audioFree: "",
-            official: "https://www.richdad.com/"
+            borrow: "https://archive.org/search?query=rich+dad+poor+dad",
+            audioFree: "https://www.youtube.com/results?search_query=rich+dad+poor+dad+full+audiobook",
+            readFree: ""
         },
         chapters: []
     },
@@ -237,9 +237,9 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/0060555661-L.jpg",
         links: {
             buy: "https://www.amazon.com/Intelligent-Investor-Definitive-Investing-Essentials/dp/0060555661",
-            borrow: "https://openlibrary.org/isbn/0060555661",
-            audioFree: "",
-            official: ""
+            borrow: "https://archive.org/search?query=intelligent+investor+benjamin+graham",
+            audioFree: "https://www.youtube.com/results?search_query=the+intelligent+investor+full+audiobook",
+            readFree: ""
         },
         chapters: []
     },
@@ -259,9 +259,9 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/0857197681-L.jpg",
         links: {
             buy: "https://www.amazon.com/Psychology-Money-Timeless-lessons-happiness/dp/0857197681",
-            borrow: "https://openlibrary.org/isbn/0857197681",
-            audioFree: "",
-            official: "https://www.collaborativefund.com/blog/the-psychology-of-money/"
+            borrow: "https://archive.org/search?query=psychology+of+money+morgan+housel",
+            audioFree: "https://www.youtube.com/results?search_query=psychology+of+money+full+audiobook",
+            readFree: ""
         },
         chapters: []
     },
@@ -281,9 +281,9 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/1595555277-L.jpg",
         links: {
             buy: "https://www.amazon.com/Total-Money-Makeover-Classic-Financial/dp/1595555277",
-            borrow: "https://openlibrary.org/isbn/1595555277",
-            audioFree: "",
-            official: "https://www.ramseysolutions.com/"
+            borrow: "https://archive.org/search?query=total+money+makeover+dave+ramsey",
+            audioFree: "https://www.youtube.com/results?search_query=total+money+makeover+full+audiobook",
+            readFree: ""
         },
         chapters: []
     },
@@ -303,9 +303,9 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/1523505745-L.jpg",
         links: {
             buy: "https://www.amazon.com/Will-Teach-You-Rich-Second/dp/1523505745",
-            borrow: "https://openlibrary.org/isbn/1523505745",
-            audioFree: "",
-            official: "https://www.iwillteachyoutoberich.com/"
+            borrow: "https://archive.org/search?query=i+will+teach+you+to+be+rich",
+            audioFree: "https://www.youtube.com/results?search_query=i+will+teach+you+to+be+rich+full+audiobook",
+            readFree: ""
         },
         chapters: []
     },
@@ -325,9 +325,9 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/0984358102-L.jpg",
         links: {
             buy: "https://www.amazon.com/Millionaire-Fastlane-Crack-Wealth-Lifetime/dp/0984358102",
-            borrow: "https://openlibrary.org/isbn/0984358102",
-            audioFree: "",
-            official: "https://www.themillionairefastlane.com/"
+            borrow: "https://archive.org/search?query=millionaire+fastlane",
+            audioFree: "https://www.youtube.com/results?search_query=the+millionaire+fastlane+full+audiobook",
+            readFree: ""
         },
         chapters: []
     },
@@ -349,9 +349,9 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/0735201447-L.jpg",
         links: {
             buy: "https://www.amazon.com/Trading-Zone-Confidence-Discipline-Attitude/dp/0735201447",
-            borrow: "https://openlibrary.org/isbn/0735201447",
-            audioFree: "",
-            official: ""
+            borrow: "https://archive.org/search?query=trading+in+the+zone+mark+douglas",
+            audioFree: "https://www.youtube.com/results?search_query=trading+in+the+zone+full+audiobook",
+            readFree: ""
         },
         chapters: []
     },
@@ -371,9 +371,9 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/1118273052-L.jpg",
         links: {
             buy: "https://www.amazon.com/Market-Wizards-Interviews-Top-Traders/dp/1118273052",
-            borrow: "https://openlibrary.org/isbn/1118273052",
-            audioFree: "",
-            official: ""
+            borrow: "https://archive.org/search?query=market+wizards+jack+schwager",
+            audioFree: "https://www.youtube.com/results?search_query=market+wizards+full+audiobook",
+            readFree: ""
         },
         chapters: []
     },
@@ -393,9 +393,9 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/0735200661-L.jpg",
         links: {
             buy: "https://www.amazon.com/Technical-Analysis-Financial-Markets-Comprehensive/dp/0735200661",
-            borrow: "https://openlibrary.org/isbn/0735200661",
-            audioFree: "",
-            official: ""
+            borrow: "https://archive.org/search?query=technical+analysis+financial+markets+murphy",
+            audioFree: "https://www.youtube.com/results?search_query=technical+analysis+financial+markets+audiobook",
+            readFree: ""
         },
         chapters: []
     },
@@ -415,9 +415,9 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/0132157578-L.jpg",
         links: {
             buy: "https://www.amazon.com/Disciplined-Trader-Developing-Winning-Attitudes/dp/0132157578",
-            borrow: "https://openlibrary.org/isbn/0132157578",
-            audioFree: "",
-            official: ""
+            borrow: "https://archive.org/search?query=disciplined+trader+mark+douglas",
+            audioFree: "https://www.youtube.com/results?search_query=the+disciplined+trader+full+audiobook",
+            readFree: ""
         },
         chapters: []
     },
@@ -437,9 +437,9 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/0735201811-L.jpg",
         links: {
             buy: "https://www.amazon.com/Japanese-Candlestick-Charting-Techniques-Contemporary/dp/0735201811",
-            borrow: "https://openlibrary.org/isbn/0735201811",
-            audioFree: "",
-            official: ""
+            borrow: "https://archive.org/search?query=japanese+candlestick+charting+steve+nison",
+            audioFree: "https://www.youtube.com/results?search_query=japanese+candlestick+charting+techniques+audiobook",
+            readFree: ""
         },
         chapters: []
     },
@@ -461,9 +461,9 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/0140280197-L.jpg",
         links: {
             buy: "https://www.amazon.com/48-Laws-Power-Robert-Greene/dp/0140280197",
-            borrow: "https://openlibrary.org/isbn/0140280197",
-            audioFree: "",
-            official: "https://powerseductionandwar.com/"
+            borrow: "https://archive.org/search?query=48+laws+of+power+robert+greene",
+            audioFree: "https://www.youtube.com/results?search_query=48+laws+of+power+full+audiobook",
+            readFree: ""
         },
         chapters: []
     },
@@ -483,9 +483,9 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/0671027034-L.jpg",
         links: {
             buy: "https://www.amazon.com/How-Win-Friends-Influence-People/dp/0671027034",
-            borrow: "https://openlibrary.org/isbn/0671027034",
-            audioFree: "",
-            official: "https://www.dalecarnegie.com/"
+            borrow: "https://archive.org/search?query=how+to+win+friends+and+influence+people",
+            audioFree: "https://www.youtube.com/results?search_query=how+to+win+friends+and+influence+people+full+audiobook",
+            readFree: ""
         },
         chapters: []
     },
@@ -505,9 +505,9 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/1455586692-L.jpg",
         links: {
             buy: "https://www.amazon.com/Deep-Work-Focused-Success-Distracted/dp/1455586692",
-            borrow: "https://openlibrary.org/isbn/1455586692",
-            audioFree: "",
-            official: "https://calnewport.com/deep-work-rules-for-focused-success-in-a-distracted-world/"
+            borrow: "https://archive.org/search?query=deep+work+cal+newport",
+            audioFree: "https://www.youtube.com/results?search_query=deep+work+cal+newport+full+audiobook",
+            readFree: ""
         },
         chapters: []
     },
@@ -527,9 +527,9 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/0062457713-L.jpg",
         links: {
             buy: "https://www.amazon.com/Subtle-Art-Not-Giving-Counterintuitive/dp/0062457713",
-            borrow: "https://openlibrary.org/isbn/0062457713",
-            audioFree: "",
-            official: "https://markmanson.net/"
+            borrow: "https://archive.org/search?query=subtle+art+of+not+giving+mark+manson",
+            audioFree: "https://www.youtube.com/results?search_query=the+subtle+art+of+not+giving+full+audiobook",
+            readFree: ""
         },
         chapters: []
     },
@@ -549,9 +549,9 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/0307465357-L.jpg",
         links: {
             buy: "https://www.amazon.com/4-Hour-Workweek-Escape-Live-Anywhere/dp/0307465357",
-            borrow: "https://openlibrary.org/isbn/0307465357",
-            audioFree: "",
-            official: "https://tim.blog/4-hour-workweek-tools/"
+            borrow: "https://archive.org/search?query=4+hour+work+week+tim+ferriss",
+            audioFree: "https://www.youtube.com/results?search_query=the+4+hour+work+week+full+audiobook",
+            readFree: ""
         },
         chapters: []
     },
@@ -571,9 +571,9 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/014312417X-L.jpg",
         links: {
             buy: "https://www.amazon.com/Mastery-Robert-Greene/dp/014312417X",
-            borrow: "https://openlibrary.org/isbn/014312417X",
-            audioFree: "",
-            official: "https://powerseductionandwar.com/"
+            borrow: "https://archive.org/search?query=mastery+robert+greene",
+            audioFree: "https://www.youtube.com/results?search_query=mastery+robert+greene+full+audiobook",
+            readFree: ""
         },
         chapters: []
     }
