@@ -389,6 +389,199 @@
     font-size: 0.85rem;
 }
 
+/* ========== VOICE SELECTOR ========== */
+.voice-selector-wrapper {
+    margin-bottom: 24px;
+}
+
+.voice-selector {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.voice-selector-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.voice-selector-header:hover {
+    background: rgba(108, 92, 231, 0.1);
+}
+
+.voice-current {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.voice-current i {
+    color: #6c5ce7;
+}
+
+.voice-toggle-icon {
+    color: rgba(255,255,255,0.4);
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+}
+
+.voice-toggle-icon.rotated {
+    transform: rotate(180deg);
+}
+
+.voice-panel {
+    display: none;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 16px;
+}
+
+.voice-panel.active {
+    display: block;
+}
+
+.voice-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(255,255,255,0.06);
+}
+
+.voice-search i {
+    color: rgba(255,255,255,0.3);
+    font-size: 0.8rem;
+}
+
+.voice-search input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 0.85rem;
+    outline: none;
+}
+
+.voice-search input::placeholder {
+    color: rgba(255,255,255,0.25);
+}
+
+.voice-list {
+    max-height: 250px;
+    overflow-y: auto;
+    margin-bottom: 12px;
+}
+
+.voice-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.voice-list::-webkit-scrollbar-thumb {
+    background: rgba(108, 92, 231, 0.4);
+    border-radius: 4px;
+}
+
+.voice-group-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.3);
+    padding: 10px 12px 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.voice-group-label i {
+    color: #fdcb6e;
+    font-size: 0.65rem;
+}
+
+.voice-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.voice-item:hover {
+    background: rgba(108, 92, 231, 0.15);
+}
+
+.voice-item.active {
+    background: rgba(108, 92, 231, 0.2);
+    border: 1px solid rgba(108, 92, 231, 0.3);
+}
+
+.voice-item-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.voice-gender-icon {
+    color: rgba(255,255,255,0.4);
+    font-size: 0.75rem;
+    width: 20px;
+    text-align: center;
+}
+
+.voice-item-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: block;
+}
+
+.voice-item-lang {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.35);
+    display: block;
+}
+
+.voice-check {
+    color: #00cec9;
+    font-size: 0.8rem;
+}
+
+.voice-preview {
+    text-align: center;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.preview-btn {
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: 1px solid rgba(108, 92, 231, 0.4);
+    background: rgba(108, 92, 231, 0.1);
+    color: #a29bfe;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.preview-btn:hover {
+    background: #6c5ce7;
+    color: white;
+    border-color: #6c5ce7;
+}
+
 /* Responsive */
 @media (max-width: 480px) {
     .audiobook-cover {

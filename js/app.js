@@ -5,6 +5,7 @@ let isDarkMode = true;
 
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
+    loadCustomBooks();
     renderBooks();
     updateCategoryCounts();
     animateStats();
@@ -13,6 +14,16 @@ document.addEventListener('DOMContentLoaded', () => {
     setupMobileMenu();
     setupNavScroll();
 });
+
+// Load custom books from request system
+function loadCustomBooks() {
+    const customBooks = JSON.parse(localStorage.getItem('mindshelf_custom_books') || '[]');
+    customBooks.forEach(book => {
+        if (!books.find(b => b.id === book.id)) {
+            books.push(book);
+        }
+    });
+}
 
 // ===== RENDER BOOKS =====
 function renderBooks(filteredBooks = null) {
@@ -41,7 +52,7 @@ function createBookCard(book) {
     }
 
     const badgeHTML = book.badge ? `<span class="book-badge badge-${book.badge}">${book.badge === 'full-book' ? 'FULL BOOK' : book.badge}</span>` : '';
-    const contentLabel = book.isPublicDomain ? 'Full Text - Public Domain' : 'Study Guide';
+    const contentLabel = 'Full Book';
 
     // External links
     let linksHTML = '';
@@ -56,10 +67,12 @@ function createBookCard(book) {
     return `
         <div class="book-card" data-id="${book.id}" data-category="${book.category}">
             <div class="book-cover">
-                <div class="book-cover-placeholder" style="background: linear-gradient(135deg, ${book.color}, ${book.color}cc)">
-                    <i class="fas fa-book"></i>
-                    <span class="cover-title">${book.title}</span>
-                    <span class="cover-author">${book.author}</span>
+                <div class="book-cover-art" style="background: linear-gradient(135deg, ${book.color}, ${book.color}cc)">
+                    <div class="cover-pattern"></div>
+                    <div class="cover-content">
+                        <span class="cover-title">${book.title}</span>
+                        <span class="cover-author">${book.author}</span>
+                    </div>
                 </div>
                 ${badgeHTML}
                 <div class="book-actions">
@@ -75,7 +88,7 @@ function createBookCard(book) {
             <div class="book-info">
                 <h3>${book.title}</h3>
                 <p class="book-author">${book.author}</p>
-                <p class="book-content-type"><i class="fas fa-${book.isPublicDomain ? 'unlock' : 'file-alt'}"></i> ${contentLabel}</p>
+                <p class="book-content-type"><i class="fas fa-book"></i> ${contentLabel}</p>
                 <div class="book-meta">
                     <span class="book-category-tag">${formatCategory(book.category)}</span>
                     <span class="book-rating">

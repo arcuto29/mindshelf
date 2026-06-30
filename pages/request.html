@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request a Book - MindShelf</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/request.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="request-nav">
+        <a href="../index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            <span>Library</span>
+        </a>
+        <h2><i class="fas fa-magic"></i> Request a Book</h2>
+        <div class="request-count">
+            <span id="totalRequests">0</span> requests
+        </div>
+    </nav>
+
+    <main class="request-main">
+        <!-- Request Form Section -->
+        <section class="request-form-section">
+            <div class="glass-card request-card">
+                <div class="card-glow"></div>
+                <h2><i class="fas fa-wand-magic-sparkles"></i> Request Any Book</h2>
+                <p class="card-subtitle">Tell us what you want to read and we'll add it to the library automatically.</p>
+                
+                <form id="requestForm" class="request-form">
+                    <div class="form-group">
+                        <label for="bookTitle"><i class="fas fa-book"></i> Book Title</label>
+                        <input type="text" id="bookTitle" placeholder="e.g., The Lean Startup" required autocomplete="off">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookAuthor"><i class="fas fa-pen-nib"></i> Author</label>
+                            <input type="text" id="bookAuthor" placeholder="e.g., Eric Ries" autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label for="bookCategory"><i class="fas fa-tag"></i> Category</label>
+                            <select id="bookCategory">
+                                <option value="mindset">Mindset</option>
+                                <option value="finance">Finance</option>
+                                <option value="trading">Trading</option>
+                                <option value="self-development">Self-Development</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookReason"><i class="fas fa-comment"></i> Why this book? (optional)</label>
+                        <textarea id="bookReason" placeholder="Why do you want this book added?" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>Submit Request</span>
+                        <div class="btn-shimmer"></div>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Requests List -->
+        <section class="requests-list-section">
+            <div class="section-header">
+                <h3><i class="fas fa-list-check"></i> Recent Requests</h3>
+                <div class="filter-pills">
+                    <button class="pill active" data-status="all" onclick="filterRequests('all')">All</button>
+                    <button class="pill" data-status="pending" onclick="filterRequests('pending')">Pending</button>
+                    <button class="pill" data-status="added" onclick="filterRequests('added')">Added</button>
+                </div>
+            </div>
+            <div class="requests-grid" id="requestsGrid">
+                <!-- Dynamic content -->
+            </div>
+            <div class="empty-requests" id="emptyRequests">
+                <i class="fas fa-inbox"></i>
+                <h3>No requests yet</h3>
+                <p>Be the first to request a book!</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Success Animation Overlay -->
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-content">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h3>Book Requested!</h3>
+            <p>We'll add it to the library soon.</p>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="requestToast">
+        <i class="fas fa-check-circle"></i>
+        <span id="requestToastMsg">Request submitted!</span>
+    </div>
+
+    <script src="../js/request.js"></script>
+</body>
+</html>
