@@ -1,0 +1,410 @@
+// ========== MAIN APPLICATION LOGIC ==========
+let currentFilter = 'all';
+let currentView = 'grid';
+let isDarkMode = true;
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+    renderBooks();
+    updateCategoryCounts();
+    animateStats();
+    setupSearch();
+    setupTheme();
+    setupMobileMenu();
+    setupNavScroll();
+});
+
+// ===== RENDER BOOKS =====
+function renderBooks(filteredBooks = null) {
+    const grid = document.getElementById('booksGrid');
+    const booksToRender = filteredBooks || getFilteredBooks();
+    const noResults = document.getElementById('noResults');
+
+    if (booksToRender.length === 0) {
+        grid.style.display = 'none';
+        noResults.style.display = 'block';
+        return;
+    }
+
+    grid.style.display = '';
+    noResults.style.display = 'none';
+
+    grid.innerHTML = booksToRender.map(book => createBookCard(book)).join('');
+}
+
+function createBookCard(book) {
+    const readingState = getReadingState(book.id);
+    let progressHTML = '';
+    if (readingState) {
+        const progress = ((readingState.chapter + 1) / book.chapters.length) * 100;
+        progressHTML = `<div class="book-progress-bar"><div class="book-progress-fill" style="width:${progress}%"></div></div>`;
+    }
+
+    const badgeHTML = book.badge ? `<span class="book-badge badge-${book.badge}">${book.badge === 'full-book' ? 'FULL BOOK' : book.badge}</span>` : '';
+    const contentLabel = book.isPublicDomain ? 'Full Text - Public Domain' : 'Study Guide';
+
+    // External links
+    let linksHTML = '';
+    if (book.links) {
+        linksHTML = `<div class="book-external-links">`;
+        if (book.links.buy) linksHTML += `<a href="${book.links.buy}" target="_blank" class="ext-link" title="Buy on Amazon"><i class="fas fa-shopping-cart"></i></a>`;
+        if (book.links.borrow) linksHTML += `<a href="${book.links.borrow}" target="_blank" class="ext-link" title="Borrow from Open Library"><i class="fas fa-university"></i></a>`;
+        if (book.links.audioFree) linksHTML += `<a href="${book.links.audioFree}" target="_blank" class="ext-link ext-link-audio" title="Free Audiobook on Librivox"><i class="fas fa-headphones"></i></a>`;
+        linksHTML += `</div>`;
+    }
+
+    return `
+        <div class="book-card" data-id="${book.id}" data-category="${book.category}">
+            <div class="book-cover">
+                <div class="book-cover-placeholder" style="background: linear-gradient(135deg, ${book.color}, ${book.color}cc)">
+                    <i class="fas fa-book"></i>
+                    <span class="cover-title">${book.title}</span>
+                    <span class="cover-author">${book.author}</span>
+                </div>
+                ${badgeHTML}
+                <div class="book-actions">
+                    <button class="book-action-btn btn-read" onclick="openReader(${book.id})">
+                        <i class="fas fa-book-open"></i> Read
+                    </button>
+                    ${book.hasAudio ? `
+                    <button class="book-action-btn btn-listen" onclick="openAudiobook(${book.id})">
+                        <i class="fas fa-headphones"></i> Listen
+                    </button>` : ''}
+                </div>
+            </div>
+            <div class="book-info">
+                <h3>${book.title}</h3>
+                <p class="book-author">${book.author}</p>
+                <p class="book-content-type"><i class="fas fa-${book.isPublicDomain ? 'unlock' : 'file-alt'}"></i> ${contentLabel}</p>
+                <div class="book-meta">
+                    <span class="book-category-tag">${formatCategory(book.category)}</span>
+                    <span class="book-rating">
+                        <i class="fas fa-star"></i> ${book.rating}
+                    </span>
+                </div>
+                ${linksHTML}
+                ${progressHTML}
+            </div>
+        </div>`;
+}
+
+function getFilteredBooks() {
+    if (currentFilter === 'all') return books;
+    return books.filter(b => b.category === currentFilter);
+}
+
+
+// ===== FILTERING =====
+function filterByCategory(category) {
+    currentFilter = category;
+
+    // Update filter tabs
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.filter === category);
+    });
+
+    renderBooks();
+
+    // Scroll to library if coming from category cards
+    const library = document.getElementById('library');
+    if (library) {
+        library.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+}
+
+// ===== VIEW TOGGLE =====
+function setView(view) {
+    currentView = view;
+    const grid = document.getElementById('booksGrid');
+    grid.classList.toggle('list-view', view === 'list');
+
+    document.getElementById('gridViewBtn').classList.toggle('active', view === 'grid');
+    document.getElementById('listViewBtn').classList.toggle('active', view === 'list');
+}
+
+// ===== SEARCH =====
+function setupSearch() {
+    const input = document.getElementById('searchInput');
+    const results = document.getElementById('searchResults');
+
+    if (!input) return;
+
+    input.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase().trim();
+
+        if (query.length < 2) {
+            results.classList.remove('active');
+            renderBooks();
+            return;
+        }
+
+        const filtered = books.filter(book =>
+            book.title.toLowerCase().includes(query) ||
+            book.author.toLowerCase().includes(query) ||
+            book.category.toLowerCase().includes(query) ||
+            book.description.toLowerCase().includes(query)
+        );
+
+        // Show dropdown results
+        if (filtered.length > 0) {
+            results.innerHTML = filtered.slice(0, 6).map(book => `
+                <div class="search-result-item" onclick="openReader(${book.id})">
+                    <div class="result-cover">
+                        <div style="width:100%;height:100%;background:linear-gradient(135deg,${book.color},${book.color}cc);border-radius:4px;display:flex;align-items:center;justify-content:center;color:white;font-size:0.7rem;">
+                            <i class="fas fa-book"></i>
+                        </div>
+                    </div>
+                    <div class="result-info">
+                        <h4>${book.title}</h4>
+                        <p>${book.author} · ${formatCategory(book.category)}</p>
+                    </div>
+                </div>
+            `).join('');
+            results.classList.add('active');
+        } else {
+            results.innerHTML = '<div class="search-result-item"><div class="result-info"><h4>No results found</h4></div></div>';
+            results.classList.add('active');
+        }
+
+        // Also filter the main grid
+        renderBooks(filtered);
+    });
+
+    input.addEventListener('blur', () => {
+        setTimeout(() => results.classList.remove('active'), 200);
+    });
+
+    input.addEventListener('focus', () => {
+        if (input.value.length >= 2) {
+            results.classList.add('active');
+        }
+    });
+}
+
+// ===== NAVIGATION =====
+function openReader(bookId) {
+    const state = getReadingState(bookId);
+    const chapter = state ? state.chapter : 0;
+    window.location.href = `pages/reader.html?id=${bookId}&chapter=${chapter}`;
+}
+
+function openAudiobook(bookId) {
+    window.location.href = `pages/audiobook.html?id=${bookId}`;
+}
+
+
+// ===== MY SHELF MODAL =====
+document.getElementById('myShelfBtn')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    openShelfModal();
+});
+document.getElementById('myShelfBtnMobile')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    openShelfModal();
+    document.getElementById('mobileMenu').classList.remove('active');
+});
+
+function openShelfModal() {
+    document.getElementById('shelfModal').classList.add('active');
+    switchShelfTab('bookmarks');
+}
+
+function closeShelfModal() {
+    document.getElementById('shelfModal').classList.remove('active');
+}
+
+function switchShelfTab(tab) {
+    document.querySelectorAll('.shelf-tab').forEach((t, idx) => {
+        t.classList.toggle('active', 
+            (tab === 'bookmarks' && idx === 0) ||
+            (tab === 'reading' && idx === 1) ||
+            (tab === 'completed' && idx === 2)
+        );
+    });
+
+    const content = document.getElementById('shelfContent');
+    let items = [];
+
+    if (tab === 'bookmarks') {
+        const bookmarks = JSON.parse(localStorage.getItem('bookmarks') || '[]');
+        items = books.filter(b => bookmarks.includes(b.id));
+    } else if (tab === 'reading') {
+        const readingState = JSON.parse(localStorage.getItem('readingState') || '{}');
+        items = books.filter(b => {
+            const state = readingState[b.id];
+            return state && state.chapter < b.chapters.length - 1;
+        });
+    } else if (tab === 'completed') {
+        const readingState = JSON.parse(localStorage.getItem('readingState') || '{}');
+        items = books.filter(b => {
+            const state = readingState[b.id];
+            return state && state.chapter >= b.chapters.length - 1;
+        });
+    }
+
+    if (items.length === 0) {
+        content.innerHTML = `
+            <div class="shelf-empty">
+                <i class="fas fa-${tab === 'bookmarks' ? 'bookmark' : tab === 'reading' ? 'book-open' : 'check-circle'}"></i>
+                <h3>No books here yet</h3>
+                <p>${tab === 'bookmarks' ? 'Bookmark books from the library to see them here' : 
+                    tab === 'reading' ? 'Start reading a book to track your progress' : 
+                    'Finish reading a book to see it here'}</p>
+            </div>`;
+        return;
+    }
+
+    content.innerHTML = items.map(book => {
+        const state = getReadingState(book.id);
+        const progress = state ? Math.round(((state.chapter + 1) / book.chapters.length) * 100) : 0;
+        return `
+            <div class="shelf-book-item">
+                <div class="shelf-book-cover" style="background:linear-gradient(135deg,${book.color},${book.color}cc);display:flex;align-items:center;justify-content:center;color:white;">
+                    <i class="fas fa-book" style="font-size:1.2rem;"></i>
+                </div>
+                <div class="shelf-book-info">
+                    <h4>${book.title}</h4>
+                    <p>${book.author} · ${progress}% complete</p>
+                </div>
+                <div class="shelf-book-actions">
+                    <button onclick="openReader(${book.id})" style="background:#6c5ce7;color:white;">
+                        <i class="fas fa-book-open"></i> Read
+                    </button>
+                    ${book.hasAudio ? `<button onclick="openAudiobook(${book.id})" style="background:#00cec9;color:white;">
+                        <i class="fas fa-headphones"></i>
+                    </button>` : ''}
+                </div>
+            </div>`;
+    }).join('');
+}
+
+// ===== THEME TOGGLE =====
+function setupTheme() {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+        isDarkMode = false;
+        updateThemeIcon();
+    }
+
+    document.getElementById('themeToggle')?.addEventListener('click', () => {
+        isDarkMode = !isDarkMode;
+        document.documentElement.setAttribute('data-theme', isDarkMode ? '' : 'light');
+        localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+        updateThemeIcon();
+    });
+}
+
+function updateThemeIcon() {
+    const btn = document.getElementById('themeToggle');
+    if (btn) {
+        btn.innerHTML = isDarkMode ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    }
+}
+
+
+// ===== MOBILE MENU =====
+function setupMobileMenu() {
+    document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.toggle('active');
+    });
+
+    // Close menu on link click
+    document.querySelectorAll('.mobile-menu a').forEach(link => {
+        link.addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.remove('active');
+        });
+    });
+}
+
+// ===== NAV SCROLL EFFECT =====
+function setupNavScroll() {
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+        const navbar = document.getElementById('navbar');
+        const scrollTop = window.scrollY;
+
+        if (scrollTop > 100) {
+            navbar.style.padding = '10px 0';
+            navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.2)';
+        } else {
+            navbar.style.padding = '16px 0';
+            navbar.style.boxShadow = 'none';
+        }
+        lastScroll = scrollTop;
+    });
+}
+
+// ===== STATS ANIMATION =====
+function animateStats() {
+    const totalBooksEl = document.getElementById('totalBooks');
+    if (!totalBooksEl) return;
+
+    const target = books.length;
+    let current = 0;
+    const increment = Math.ceil(target / 30);
+    const interval = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+            current = target;
+            clearInterval(interval);
+        }
+        totalBooksEl.textContent = current;
+    }, 50);
+}
+
+function updateCategoryCounts() {
+    const categories = ['mindset', 'finance', 'trading', 'self-development'];
+    categories.forEach(cat => {
+        const count = books.filter(b => b.category === cat).length;
+        const el = document.getElementById(`${cat}-count`);
+        if (el) el.textContent = `${count} books`;
+    });
+}
+
+// ===== HELPERS =====
+function formatCategory(cat) {
+    const map = {
+        'mindset': 'Mindset',
+        'finance': 'Finance',
+        'trading': 'Trading',
+        'self-development': 'Self-Dev'
+    };
+    return map[cat] || cat;
+}
+
+function getReadingState(bookId) {
+    const states = JSON.parse(localStorage.getItem('readingState') || '{}');
+    return states[bookId] || null;
+}
+
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    const msg = document.getElementById('toastMessage');
+    if (toast && msg) {
+        msg.textContent = message;
+        toast.classList.add('active');
+        setTimeout(() => toast.classList.remove('active'), 3000);
+    }
+}
+
+// ===== CLOSE MODAL ON OUTSIDE CLICK =====
+document.getElementById('shelfModal')?.addEventListener('click', (e) => {
+    if (e.target === document.getElementById('shelfModal')) {
+        closeShelfModal();
+    }
+});
+
+// ===== KEYBOARD SHORTCUTS =====
+document.addEventListener('keydown', (e) => {
+    // Escape to close modals
+    if (e.key === 'Escape') {
+        closeShelfModal();
+        document.getElementById('mobileMenu')?.classList.remove('active');
+    }
+    // Ctrl+K for search focus
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        e.preventDefault();
+        document.getElementById('searchInput')?.focus();
+    }
+});

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading - MindShelf</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/reader.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Merriweather:wght@300;400;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="reader-body">
+    <!-- Reader Navigation -->
+    <nav class="reader-nav" id="readerNav">
+        <div class="reader-nav-left">
+            <a href="../index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                <span>Library</span>
+            </a>
+            <div class="book-info-nav">
+                <h3 id="bookTitleNav">Book Title</h3>
+                <span id="bookAuthorNav">Author</span>
+            </div>
+        </div>
+        <div class="reader-nav-right">
+            <button class="reader-btn" id="bookmarkBtn" onclick="toggleBookmark()">
+                <i class="fas fa-bookmark"></i>
+            </button>
+            <button class="reader-btn" id="settingsBtn" onclick="toggleSettings()">
+                <i class="fas fa-cog"></i>
+            </button>
+            <button class="reader-btn" id="tocBtn" onclick="toggleTOC()">
+                <i class="fas fa-list"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Reading Settings Panel -->
+    <div class="settings-panel" id="settingsPanel">
+        <h3>Reading Settings</h3>
+        <div class="setting-group">
+            <label>Font Size</label>
+            <div class="font-size-control">
+                <button onclick="changeFontSize(-1)">A-</button>
+                <span id="fontSizeDisplay">18px</span>
+                <button onclick="changeFontSize(1)">A+</button>
+            </div>
+        </div>
+        <div class="setting-group">
+            <label>Font Family</label>
+            <div class="font-family-options">
+                <button class="font-option active" onclick="changeFont('Merriweather')" style="font-family: Merriweather">Serif</button>
+                <button class="font-option" onclick="changeFont('Inter')" style="font-family: Inter">Sans</button>
+                <button class="font-option" onclick="changeFont('Lora')" style="font-family: Lora">Lora</button>
+            </div>
+        </div>
+        <div class="setting-group">
+            <label>Theme</label>
+            <div class="theme-options">
+                <button class="theme-option light active" onclick="setReaderTheme('light')"></button>
+                <button class="theme-option sepia" onclick="setReaderTheme('sepia')"></button>
+                <button class="theme-option dark" onclick="setReaderTheme('dark')"></button>
+            </div>
+        </div>
+        <div class="setting-group">
+            <label>Line Height</label>
+            <input type="range" min="1.4" max="2.2" step="0.1" value="1.8" id="lineHeightSlider" oninput="changeLineHeight(this.value)">
+        </div>
+    </div>
+
+    <!-- Table of Contents Sidebar -->
+    <div class="toc-sidebar" id="tocSidebar">
+        <h3>Table of Contents</h3>
+        <div class="toc-list" id="tocList">
+            <!-- Dynamic TOC -->
+        </div>
+    </div>
+
+    <!-- Reader Content -->
+    <main class="reader-main">
+        <div class="reader-container" id="readerContainer">
+            <div class="chapter-header">
+                <span class="chapter-label" id="chapterLabel">Chapter 1</span>
+                <h1 class="chapter-title" id="chapterTitle">Introduction</h1>
+            </div>
+            <div class="reader-content" id="readerContent">
+                <!-- Book content loaded dynamically -->
+            </div>
+        </div>
+
+        <!-- Chapter Navigation -->
+        <div class="chapter-nav">
+            <button class="chapter-nav-btn" id="prevChapterBtn" onclick="prevChapter()">
+                <i class="fas fa-chevron-left"></i>
+                <span>Previous Chapter</span>
+            </button>
+            <div class="chapter-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="readingProgress"></div>
+                </div>
+                <span id="progressText">0% complete</span>
+            </div>
+            <button class="chapter-nav-btn" id="nextChapterBtn" onclick="nextChapter()">
+                <span>Next Chapter</span>
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </main>
+
+    <!-- Reading Progress Bar (bottom) -->
+    <div class="reading-progress-bar" id="readingProgressBar">
+        <div class="reading-progress-fill" id="scrollProgress"></div>
+    </div>
+
+    <script src="../js/books.js"></script>
+    <script src="../js/content-think-grow-rich.js"></script>
+    <script src="../js/content-art-of-war.js"></script>
+    <script src="../js/content-richest-man-babylon.js"></script>
+    <script src="../js/content-summaries.js"></script>
+    <script src="../js/content-loader.js"></script>
+    <script src="../js/reader.js"></script>
+</body>
+</html>

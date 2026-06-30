@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindShelf - Your Digital Library for Growth</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6c5ce7">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>MindShelf</span>
+            </a>
+            <div class="nav-search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search books, authors, topics...">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+            <div class="nav-links">
+                <a href="#categories" class="nav-link">Categories</a>
+                <a href="#library" class="nav-link">Library</a>
+                <a href="#" class="nav-link" id="myShelfBtn"><i class="fas fa-bookmark"></i> My Shelf</a>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#categories">Categories</a>
+        <a href="#library">Library</a>
+        <a href="#" id="myShelfBtnMobile"><i class="fas fa-bookmark"></i> My Shelf</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="hero-accent">Transform</span> Your Mind.<br>
+                Build Your <span class="hero-accent">Wealth</span>.
+            </h1>
+            <p class="hero-subtitle">Access 100+ premium books on mindset, trading, finance, and self-development. Read or listen anytime, anywhere.</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" id="totalBooks">0</span>
+                    <span class="stat-label">Books</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">4</span>
+                    <span class="stat-label">Categories</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number"><i class="fas fa-infinity"></i></span>
+                    <span class="stat-label">Access</span>
+                </div>
+            </div>
+            <div class="hero-buttons">
+                <a href="#library" class="btn btn-primary">
+                    <i class="fas fa-book-reader"></i> Start Reading
+                </a>
+                <a href="#library" class="btn btn-secondary">
+                    <i class="fas fa-headphones"></i> Listen Now
+                </a>
+            </div>
+        </div>
+        <div class="hero-books">
+            <div class="floating-book book-1"></div>
+            <div class="floating-book book-2"></div>
+            <div class="floating-book book-3"></div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2 class="section-title">Explore Categories</h2>
+            <p class="section-subtitle">Curated collections to fuel your growth journey</p>
+            <div class="category-grid">
+                <div class="category-card" data-category="mindset" onclick="filterByCategory('mindset')">
+                    <div class="category-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Mindset</h3>
+                    <p>Rewire your thinking patterns and unlock your full potential</p>
+                    <span class="category-count" id="mindset-count">0 books</span>
+                </div>
+                <div class="category-card" data-category="finance" onclick="filterByCategory('finance')">
+                    <div class="category-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3>Finance</h3>
+                    <p>Master money management, investing, and wealth building</p>
+                    <span class="category-count" id="finance-count">0 books</span>
+                </div>
+                <div class="category-card" data-category="trading" onclick="filterByCategory('trading')">
+                    <div class="category-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Trading</h3>
+                    <p>Learn market analysis, strategies, and trading psychology</p>
+                    <span class="category-count" id="trading-count">0 books</span>
+                </div>
+                <div class="category-card" data-category="self-development" onclick="filterByCategory('self-development')">
+                    <div class="category-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Self-Development</h3>
+                    <p>Build habits, productivity systems, and personal growth</p>
+                    <span class="category-count" id="self-development-count">0 books</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Library Section -->
+    <section class="library" id="library">
+        <div class="container">
+            <div class="library-header">
+                <h2 class="section-title">The Library</h2>
+                <div class="library-controls">
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" data-filter="all" onclick="filterByCategory('all')">All</button>
+                        <button class="filter-tab" data-filter="mindset" onclick="filterByCategory('mindset')">Mindset</button>
+                        <button class="filter-tab" data-filter="finance" onclick="filterByCategory('finance')">Finance</button>
+                        <button class="filter-tab" data-filter="trading" onclick="filterByCategory('trading')">Trading</button>
+                        <button class="filter-tab" data-filter="self-development" onclick="filterByCategory('self-development')">Self-Dev</button>
+                    </div>
+                    <div class="view-toggles">
+                        <button class="view-btn active" id="gridViewBtn" onclick="setView('grid')">
+                            <i class="fas fa-th-large"></i>
+                        </button>
+                        <button class="view-btn" id="listViewBtn" onclick="setView('list')">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="books-grid" id="booksGrid">
+                <!-- Books will be dynamically inserted here -->
+            </div>
+            <div class="no-results" id="noResults" style="display: none;">
+                <i class="fas fa-search"></i>
+                <h3>No books found</h3>
+                <p>Try adjusting your search or filter criteria</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Shelf Modal -->
+    <div class="modal" id="shelfModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-bookmark"></i> My Shelf</h2>
+                <button class="modal-close" onclick="closeShelfModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="shelf-tabs">
+                    <button class="shelf-tab active" onclick="switchShelfTab('bookmarks')">
+                        <i class="fas fa-bookmark"></i> Bookmarked
+                    </button>
+                    <button class="shelf-tab" onclick="switchShelfTab('reading')">
+                        <i class="fas fa-book-open"></i> Currently Reading
+                    </button>
+                    <button class="shelf-tab" onclick="switchShelfTab('completed')">
+                        <i class="fas fa-check-circle"></i> Completed
+                    </button>
+                </div>
+                <div class="shelf-content" id="shelfContent">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reading Progress Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Action completed</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-book-open"></i>
+                        <span>MindShelf</span>
+                    </a>
+                    <p>Your digital library for personal growth, financial mastery, and mental transformation.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Categories</h4>
+                    <a href="#" onclick="filterByCategory('mindset')">Mindset</a>
+                    <a href="#" onclick="filterByCategory('finance')">Finance</a>
+                    <a href="#" onclick="filterByCategory('trading')">Trading</a>
+                    <a href="#" onclick="filterByCategory('self-development')">Self-Development</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Features</h4>
+                    <a href="#">Read Online</a>
+                    <a href="#">Listen Audiobooks</a>
+                    <a href="#">Track Progress</a>
+                    <a href="#">Bookmark Favorites</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 MindShelf. Built for readers who want more.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/books.js"></script>
+    <script src="js/content-think-grow-rich.js"></script>
+    <script src="js/content-art-of-war.js"></script>
+    <script src="js/content-richest-man-babylon.js"></script>
+    <script src="js/content-summaries.js"></script>
+    <script src="js/content-loader.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

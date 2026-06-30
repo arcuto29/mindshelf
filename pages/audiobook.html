@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audiobook - MindShelf</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/audiobook.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="audiobook-body">
+    <!-- Audiobook Navigation -->
+    <nav class="audio-nav">
+        <a href="../index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            <span>Library</span>
+        </a>
+        <button class="reader-btn" id="bookmarkAudioBtn" onclick="toggleAudioBookmark()">
+            <i class="fas fa-bookmark"></i>
+        </button>
+    </nav>
+
+    <!-- Audiobook Player -->
+    <main class="audiobook-main">
+        <div class="audiobook-container">
+            <!-- Book Cover -->
+            <div class="audiobook-cover-section">
+                <div class="audiobook-cover" id="audiobookCover">
+                    <div class="cover-placeholder">
+                        <i class="fas fa-headphones"></i>
+                    </div>
+                </div>
+                <div class="vinyl-effect"></div>
+            </div>
+
+            <!-- Book Info -->
+            <div class="audiobook-info">
+                <h1 id="audioBookTitle">Book Title</h1>
+                <p class="audio-author" id="audioBookAuthor">Author Name</p>
+                <div class="audio-meta">
+                    <span><i class="fas fa-clock"></i> <span id="totalDuration">0:00</span></span>
+                    <span><i class="fas fa-list-ol"></i> <span id="totalChapters">0</span> Chapters</span>
+                </div>
+            </div>
+
+            <!-- Chapter List -->
+            <div class="audio-chapters">
+                <h3>Chapters</h3>
+                <div class="chapter-list" id="audioChapterList">
+                    <!-- Dynamic chapters -->
+                </div>
+            </div>
+
+            <!-- Player Controls -->
+            <div class="audio-player">
+                <div class="now-playing">
+                    <span class="now-playing-label">Now Playing</span>
+                    <span class="now-playing-chapter" id="nowPlayingChapter">Chapter 1: Introduction</span>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="audio-progress">
+                    <span class="time-current" id="currentTime">0:00</span>
+                    <div class="progress-slider" id="audioProgressBar" onclick="seekAudio(event)">
+                        <div class="progress-played" id="audioProgressPlayed"></div>
+                        <div class="progress-handle" id="audioProgressHandle"></div>
+                    </div>
+                    <span class="time-total" id="chapterDuration">0:00</span>
+                </div>
+
+                <!-- Controls -->
+                <div class="audio-controls">
+                    <button class="audio-btn" onclick="changeSpeed()">
+                        <span id="speedDisplay">1x</span>
+                    </button>
+                    <button class="audio-btn" onclick="skipBackward()">
+                        <i class="fas fa-backward"></i>
+                        <span class="skip-label">15s</span>
+                    </button>
+                    <button class="audio-btn play-btn" id="playPauseBtn" onclick="togglePlay()">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="audio-btn" onclick="skipForward()">
+                        <i class="fas fa-forward"></i>
+                        <span class="skip-label">15s</span>
+                    </button>
+                    <button class="audio-btn" onclick="toggleSleepTimer()">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+
+                <!-- Volume -->
+                <div class="audio-volume">
+                    <i class="fas fa-volume-up" id="volumeIcon"></i>
+                    <input type="range" min="0" max="100" value="80" class="volume-slider" id="volumeSlider" oninput="changeVolume(this.value)">
+                </div>
+            </div>
+
+            <!-- Sleep Timer Modal -->
+            <div class="sleep-timer-modal" id="sleepTimerModal">
+                <h3><i class="fas fa-moon"></i> Sleep Timer</h3>
+                <div class="timer-options">
+                    <button onclick="setSleepTimer(5)">5 min</button>
+                    <button onclick="setSleepTimer(15)">15 min</button>
+                    <button onclick="setSleepTimer(30)">30 min</button>
+                    <button onclick="setSleepTimer(60)">60 min</button>
+                    <button onclick="setSleepTimer(0)">Off</button>
+                </div>
+                <div class="timer-active" id="timerActive" style="display:none">
+                    <p>Timer: <span id="timerCountdown">00:00</span></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/books.js"></script>
+    <script src="../js/content-think-grow-rich.js"></script>
+    <script src="../js/content-art-of-war.js"></script>
+    <script src="../js/content-richest-man-babylon.js"></script>
+    <script src="../js/content-summaries.js"></script>
+    <script src="../js/content-loader.js"></script>
+    <script src="../js/audiobook.js"></script>
+</body>
+</html>

@@ -1,0 +1,554 @@
+// ========== MINDSHELF BOOK CATALOG ==========
+// HYBRID MODEL:
+// - PUBLIC DOMAIN books: Full text (copyright expired)  
+// - COPYRIGHTED books: Detailed educational summaries + study guides
+// - All books include links to buy, borrow, or listen free
+// ================================================
+
+const books = [
+    // ============================================
+    // PUBLIC DOMAIN - FULL TEXT BOOKS
+    // These books are in the public domain and 
+    // their full text is legally free to distribute
+    // ============================================
+
+    {
+        id: 1,
+        title: "Think and Grow Rich",
+        author: "Napoleon Hill",
+        category: "mindset",
+        year: 1937,
+        rating: 4.8,
+        hasAudio: true,
+        badge: "full-book",
+        color: "#6c5ce7",
+        isPublicDomain: true,
+        contentType: "full",
+        description: "The timeless 1937 classic on achieving success through the power of thought. FULL ORIGINAL TEXT included - this book is in the public domain.",
+        links: {
+            buy: "https://www.amazon.com/Think-Grow-Rich-Napoleon-Hill/dp/0449214923",
+            borrow: "https://openlibrary.org/works/OL1066747W/Think_and_grow_rich",
+            audioFree: "https://librivox.org/think-and-grow-rich-by-napoleon-hill/",
+            gutenberg: "https://www.gutenberg.org/ebooks/60093"
+        },
+        chapters: []
+    },
+    {
+        id: 2,
+        title: "The Art of War",
+        author: "Sun Tzu",
+        category: "self-development",
+        year: -500,
+        rating: 4.7,
+        hasAudio: true,
+        badge: "full-book",
+        color: "#e17055",
+        isPublicDomain: true,
+        contentType: "full",
+        description: "The ancient Chinese military treatise on strategy, tactics, and philosophy. FULL TEXT - translated by Lionel Giles (1910, public domain).",
+        links: {
+            buy: "https://www.amazon.com/Art-War-Sun-Tzu/dp/1599869772",
+            borrow: "https://openlibrary.org/works/OL875183W/The_Art_of_War",
+            audioFree: "https://librivox.org/the-art-of-war-by-sun-tzu/",
+            gutenberg: "https://www.gutenberg.org/ebooks/132"
+        },
+        chapters: []
+    },
+    {
+        id: 3,
+        title: "The Richest Man in Babylon",
+        author: "George S. Clason",
+        category: "finance",
+        year: 1926,
+        rating: 4.6,
+        hasAudio: true,
+        badge: "full-book",
+        color: "#fdcb6e",
+        isPublicDomain: true,
+        contentType: "full",
+        description: "Ancient Babylonian parables about money management and wealth building. FULL TEXT included - public domain classic.",
+        links: {
+            buy: "https://www.amazon.com/Richest-Man-Babylon-George-Clason/dp/1505339111",
+            borrow: "https://openlibrary.org/works/OL1168007W/The_richest_man_in_Babylon",
+            audioFree: "https://librivox.org/the-richest-man-in-babylon-by-george-s-clason/",
+            gutenberg: ""
+        },
+        chapters: []
+    },
+
+    // ============================================
+    // COPYRIGHTED BOOKS - DETAILED SUMMARIES
+    // Educational study guides with key concepts,
+    // frameworks, and actionable takeaways
+    // ============================================
+
+    // === MINDSET CATEGORY ===
+    {
+        id: 4,
+        title: "Atomic Habits",
+        author: "James Clear",
+        category: "mindset",
+        year: 2018,
+        rating: 4.9,
+        hasAudio: true,
+        badge: "popular",
+        color: "#00b894",
+        isPublicDomain: false,
+        contentType: "summary",
+        description: "Detailed study guide: Build good habits, break bad ones. The four laws of behavior change explained with practical applications.",
+        links: {
+            buy: "https://www.amazon.com/Atomic-Habits-Proven-Build-Break/dp/0735211299",
+            borrow: "https://openlibrary.org/works/OL19517924W/Atomic_Habits",
+            audioFree: "",
+            official: "https://jamesclear.com/atomic-habits"
+        },
+        chapters: []
+    },
+    {
+        id: 5,
+        title: "Mindset: The New Psychology of Success",
+        author: "Carol S. Dweck",
+        category: "mindset",
+        year: 2006,
+        rating: 4.7,
+        hasAudio: true,
+        badge: "popular",
+        color: "#a29bfe",
+        isPublicDomain: false,
+        contentType: "summary",
+        description: "Study guide: How fixed vs growth mindset shapes every area of your life, and how to develop a growth mindset.",
+        links: {
+            buy: "https://www.amazon.com/Mindset-Psychology-Carol-S-Dweck/dp/0345472322",
+            borrow: "https://openlibrary.org/works/OL5735067W/Mindset",
+            audioFree: "",
+            official: ""
+        },
+        chapters: []
+    },
+    {
+        id: 6,
+        title: "The Power of Your Subconscious Mind",
+        author: "Joseph Murphy",
+        category: "mindset",
+        year: 1963,
+        rating: 4.6,
+        hasAudio: true,
+        badge: "",
+        color: "#0984e3",
+        isPublicDomain: false,
+        contentType: "summary",
+        description: "Study guide: Harness the extraordinary power within your subconscious mind to transform your reality.",
+        links: {
+            buy: "https://www.amazon.com/Power-Your-Subconscious-Mind/dp/0735204551",
+            borrow: "https://openlibrary.org/works/OL2002024W/The_power_of_your_subconscious_mind",
+            audioFree: "",
+            official: ""
+        },
+        chapters: []
+    },
+    {
+        id: 7,
+        title: "The 7 Habits of Highly Effective People",
+        author: "Stephen R. Covey",
+        category: "mindset",
+        year: 1989,
+        rating: 4.7,
+        hasAudio: true,
+        badge: "",
+        color: "#e17055",
+        isPublicDomain: false,
+        contentType: "summary",
+        description: "Study guide: Master the 7 habits framework for personal and professional effectiveness.",
+        links: {
+            buy: "https://www.amazon.com/Habits-Highly-Effective-People-Powerful/dp/1982137274",
+            borrow: "https://openlibrary.org/works/OL362683W/The_7_Habits_of_Highly_Effective_People",
+            audioFree: "",
+            official: "https://www.franklincovey.com/the-7-habits/"
+        },
+        chapters: []
+    },
+    {
+        id: 8,
+        title: "Can't Hurt Me",
+        author: "David Goggins",
+        category: "mindset",
+        year: 2018,
+        rating: 4.8,
+        hasAudio: true,
+        badge: "popular",
+        color: "#2d3436",
+        isPublicDomain: false,
+        contentType: "summary",
+        description: "Study guide: Master your mind and defy the odds. The 40% rule, accountability mirror, and mental callusing techniques.",
+        links: {
+            buy: "https://www.amazon.com/Cant-Hurt-Me-Master-Your/dp/1544512287",
+            borrow: "https://openlibrary.org/works/OL19980814W/Can%27t_Hurt_Me",
+            audioFree: "",
+            official: "https://davidgoggins.com/"
+        },
+        chapters: []
+    },
+
+    // === FINANCE CATEGORY ===
+    {
+        id: 9,
+        title: "Rich Dad Poor Dad",
+        author: "Robert Kiyosaki",
+        category: "finance",
+        year: 1997,
+        rating: 4.7,
+        hasAudio: true,
+        badge: "popular",
+        color: "#6c5ce7",
+        isPublicDomain: false,
+        contentType: "summary",
+        description: "Study guide: What the rich teach their kids about money. Assets vs liabilities, cash flow quadrant, and financial literacy.",
+        links: {
+            buy: "https://www.amazon.com/Rich-Dad-Poor-Teach-Middle/dp/1612681131",
+            borrow: "https://openlibrary.org/works/OL509096W/Rich_Dad_Poor_Dad",
+            audioFree: "",
+            official: "https://www.richdad.com/"
+        },
+        chapters: []
+    },
+    {
+        id: 10,
+        title: "The Intelligent Investor",
+        author: "Benjamin Graham",
+        category: "finance",
+        year: 1949,
+        rating: 4.8,
+        hasAudio: true,
+        badge: "popular",
+        color: "#00b894",
+        isPublicDomain: false,
+        contentType: "summary",
+        description: "Study guide: The definitive guide to value investing. Margin of safety, Mr. Market, and defensive vs enterprising investor strategies.",
+        links: {
+            buy: "https://www.amazon.com/Intelligent-Investor-Definitive-Investing-Essentials/dp/0060555661",
+            borrow: "https://openlibrary.org/works/OL2626044W/The_Intelligent_Investor",
+            audioFree: "",
+            official: ""
+        },
+        chapters: []
+    },
+    {
+        id: 11,
+        title: "The Psychology of Money",
+        author: "Morgan Housel",
+        category: "finance",
+        year: 2020,
+        rating: 4.8,
+        hasAudio: true,
+        badge: "new",
+        color: "#e17055",
+        isPublicDomain: false,
+        contentType: "summary",
+        description: "Study guide: Timeless lessons on wealth, greed, happiness, and the behavioral side of finance.",
+        links: {
+            buy: "https://www.amazon.com/Psychology-Money-Timeless-lessons-happiness/dp/0857197681",
+            borrow: "https://openlibrary.org/works/OL21583100W/The_Psychology_of_Money",
+            audioFree: "",
+            official: "https://www.collaborativefund.com/blog/the-psychology-of-money/"
+        },
+        chapters: []
+    },
+    {
+        id: 12,
+        title: "The Total Money Makeover",
+        author: "Dave Ramsey",
+        category: "finance",
+        year: 2003,
+        rating: 4.5,
+        hasAudio: true,
+        badge: "",
+        color: "#0984e3",
+        isPublicDomain: false,
+        contentType: "summary",
+        description: "Study guide: The 7 baby steps to financial freedom. Debt snowball method and emergency fund strategies.",
+        links: {
+            buy: "https://www.amazon.com/Total-Money-Makeover-Classic-Financial/dp/1595555277",
+            borrow: "https://openlibrary.org/works/OL2997048W/The_total_money_makeover",
+            audioFree: "",
+            official: "https://www.ramseysolutions.com/"
+        },
+        chapters: []
+    },
+    {
+        id: 13,
+        title: "I Will Teach You to Be Rich",
+        author: "Ramit Sethi",
+        category: "finance",
+        year: 2009,
+        rating: 4.6,
+        hasAudio: true,
+        badge: "",
+        color: "#a29bfe",
+        isPublicDomain: false,
+        contentType: "summary",
+        description: "Study guide: 6-week program for automating finances, conscious spending, and guilt-free money management.",
+        links: {
+            buy: "https://www.amazon.com/Will-Teach-You-Rich-Second/dp/1523505745",
+            borrow: "https://openlibrary.org/works/OL13830838W/I_Will_Teach_You_to_Be_Rich",
+            audioFree: "",
+            official: "https://www.iwillteachyoutoberich.com/"
+        },
+        chapters: []
+    },
+    {
+        id: 14,
+        title: "The Millionaire Fastlane",
+        author: "MJ DeMarco",
+        category: "finance",
+        year: 2011,
+        rating: 4.5,
+        hasAudio: true,
+        badge: "",
+        color: "#e84393",
+        isPublicDomain: false,
+        contentType: "summary",
+        description: "Study guide: Crack the code to wealth through entrepreneurship. Sidewalk vs Slowlane vs Fastlane frameworks.",
+        links: {
+            buy: "https://www.amazon.com/Millionaire-Fastlane-Crack-Wealth-Lifetime/dp/0984358102",
+            borrow: "https://openlibrary.org/works/OL16287092W/The_Millionaire_Fastlane",
+            audioFree: "",
+            official: "https://www.themillionairefastlane.com/"
+        },
+        chapters: []
+    },
+
+    // === TRADING CATEGORY ===
+    {
+        id: 15,
+        title: "Trading in the Zone",
+        author: "Mark Douglas",
+        category: "trading",
+        year: 2000,
+        rating: 4.8,
+        hasAudio: true,
+        badge: "popular",
+        color: "#e84393",
+        isPublicDomain: false,
+        contentType: "summary",
+        description: "Study guide: Master trading psychology. Think in probabilities, manage risk, and develop the mindset of a consistently profitable trader.",
+        links: {
+            buy: "https://www.amazon.com/Trading-Zone-Confidence-Discipline-Attitude/dp/0735201447",
+            borrow: "https://openlibrary.org/works/OL3348769W/Trading_in_the_zone",
+            audioFree: "",
+            official: ""
+        },
+        chapters: []
+    },
+    {
+        id: 16,
+        title: "Market Wizards",
+        author: "Jack D. Schwager",
+        category: "trading",
+        year: 1989,
+        rating: 4.7,
+        hasAudio: true,
+        badge: "popular",
+        color: "#fdcb6e",
+        isPublicDomain: false,
+        contentType: "summary",
+        description: "Study guide: Key lessons from interviews with the world's top traders. Risk management, strategy development, and trading psychology.",
+        links: {
+            buy: "https://www.amazon.com/Market-Wizards-Interviews-Top-Traders/dp/1118273052",
+            borrow: "https://openlibrary.org/works/OL3350024W/Market_Wizards",
+            audioFree: "",
+            official: ""
+        },
+        chapters: []
+    },
+    {
+        id: 17,
+        title: "Technical Analysis of the Financial Markets",
+        author: "John J. Murphy",
+        category: "trading",
+        year: 1999,
+        rating: 4.6,
+        hasAudio: false,
+        badge: "",
+        color: "#00cec9",
+        isPublicDomain: false,
+        contentType: "summary",
+        description: "Study guide: Chart patterns, indicators, Dow Theory, support/resistance, and comprehensive technical analysis methods.",
+        links: {
+            buy: "https://www.amazon.com/Technical-Analysis-Financial-Markets-Comprehensive/dp/0735200661",
+            borrow: "https://openlibrary.org/works/OL4630215W/Technical_analysis_of_the_financial_markets",
+            audioFree: "",
+            official: ""
+        },
+        chapters: []
+    },
+    {
+        id: 18,
+        title: "The Disciplined Trader",
+        author: "Mark Douglas",
+        category: "trading",
+        year: 1990,
+        rating: 4.5,
+        hasAudio: true,
+        badge: "",
+        color: "#6c5ce7",
+        isPublicDomain: false,
+        contentType: "summary",
+        description: "Study guide: Developing winning attitudes. Self-discipline, psychology of price movement, and building a mental framework for trading.",
+        links: {
+            buy: "https://www.amazon.com/Disciplined-Trader-Developing-Winning-Attitudes/dp/0132157578",
+            borrow: "https://openlibrary.org/works/OL3348770W/The_disciplined_trader",
+            audioFree: "",
+            official: ""
+        },
+        chapters: []
+    },
+    {
+        id: 19,
+        title: "Japanese Candlestick Charting Techniques",
+        author: "Steve Nison",
+        category: "trading",
+        year: 1991,
+        rating: 4.5,
+        hasAudio: false,
+        badge: "",
+        color: "#e17055",
+        isPublicDomain: false,
+        contentType: "summary",
+        description: "Study guide: The complete guide to candlestick patterns - reversal patterns, continuation patterns, and how to combine with other analysis.",
+        links: {
+            buy: "https://www.amazon.com/Japanese-Candlestick-Charting-Techniques-Contemporary/dp/0735201811",
+            borrow: "https://openlibrary.org/works/OL3480375W/Japanese_candlestick_charting_techniques",
+            audioFree: "",
+            official: ""
+        },
+        chapters: []
+    },
+
+    // === SELF-DEVELOPMENT CATEGORY ===
+    {
+        id: 20,
+        title: "The 48 Laws of Power",
+        author: "Robert Greene",
+        category: "self-development",
+        year: 1998,
+        rating: 4.7,
+        hasAudio: true,
+        badge: "popular",
+        color: "#2d3436",
+        isPublicDomain: false,
+        contentType: "summary",
+        description: "Study guide: All 48 laws explained with historical context, modern applications, and defensive strategies.",
+        links: {
+            buy: "https://www.amazon.com/48-Laws-Power-Robert-Greene/dp/0140280197",
+            borrow: "https://openlibrary.org/works/OL2670869W/The_48_laws_of_power",
+            audioFree: "",
+            official: "https://powerseductionandwar.com/"
+        },
+        chapters: []
+    },
+    {
+        id: 21,
+        title: "How to Win Friends and Influence People",
+        author: "Dale Carnegie",
+        category: "self-development",
+        year: 1936,
+        rating: 4.7,
+        hasAudio: true,
+        badge: "popular",
+        color: "#0984e3",
+        isPublicDomain: false,
+        contentType: "summary",
+        description: "Study guide: All principles for handling people, making friends, winning people to your way of thinking, and being a leader.",
+        links: {
+            buy: "https://www.amazon.com/How-Win-Friends-Influence-People/dp/0671027034",
+            borrow: "https://openlibrary.org/works/OL1069807W/How_to_Win_Friends_and_Influence_People",
+            audioFree: "",
+            official: "https://www.dalecarnegie.com/"
+        },
+        chapters: []
+    },
+    {
+        id: 22,
+        title: "Deep Work",
+        author: "Cal Newport",
+        category: "self-development",
+        year: 2016,
+        rating: 4.6,
+        hasAudio: true,
+        badge: "new",
+        color: "#00b894",
+        isPublicDomain: false,
+        contentType: "summary",
+        description: "Study guide: Rules for focused success in a distracted world. Deep work strategies, scheduling methods, and quitting shallow work.",
+        links: {
+            buy: "https://www.amazon.com/Deep-Work-Focused-Success-Distracted/dp/1455586692",
+            borrow: "https://openlibrary.org/works/OL17354763W/Deep_Work",
+            audioFree: "",
+            official: "https://calnewport.com/deep-work-rules-for-focused-success-in-a-distracted-world/"
+        },
+        chapters: []
+    },
+    {
+        id: 23,
+        title: "The Subtle Art of Not Giving a F*ck",
+        author: "Mark Manson",
+        category: "self-development",
+        year: 2016,
+        rating: 4.5,
+        hasAudio: true,
+        badge: "",
+        color: "#e84393",
+        isPublicDomain: false,
+        contentType: "summary",
+        description: "Study guide: A counterintuitive approach to living. Choosing what to care about, embracing suffering, and finding better values.",
+        links: {
+            buy: "https://www.amazon.com/Subtle-Art-Not-Giving-Counterintuitive/dp/0062457713",
+            borrow: "https://openlibrary.org/works/OL17602130W/The_Subtle_Art_of_Not_Giving_a_F*ck",
+            audioFree: "",
+            official: "https://markmanson.net/"
+        },
+        chapters: []
+    },
+    {
+        id: 24,
+        title: "The 4-Hour Work Week",
+        author: "Tim Ferriss",
+        category: "self-development",
+        year: 2007,
+        rating: 4.4,
+        hasAudio: true,
+        badge: "",
+        color: "#fdcb6e",
+        isPublicDomain: false,
+        contentType: "summary",
+        description: "Study guide: DEAL framework - Definition, Elimination, Automation, Liberation. Escape the 9-5 and design your ideal lifestyle.",
+        links: {
+            buy: "https://www.amazon.com/4-Hour-Workweek-Escape-Live-Anywhere/dp/0307465357",
+            borrow: "https://openlibrary.org/works/OL8244511W/The_4-Hour_Workweek",
+            audioFree: "",
+            official: "https://tim.blog/4-hour-workweek-tools/"
+        },
+        chapters: []
+    },
+    {
+        id: 25,
+        title: "Mastery",
+        author: "Robert Greene",
+        category: "self-development",
+        year: 2012,
+        rating: 4.6,
+        hasAudio: true,
+        badge: "",
+        color: "#00cec9",
+        isPublicDomain: false,
+        contentType: "summary",
+        description: "Study guide: The path to mastery - discovering your calling, ideal apprenticeship, mentor dynamics, and creative breakthroughs.",
+        links: {
+            buy: "https://www.amazon.com/Mastery-Robert-Greene/dp/014312417X",
+            borrow: "https://openlibrary.org/works/OL16516252W/Mastery",
+            audioFree: "",
+            official: "https://powerseductionandwar.com/"
+        },
+        chapters: []
+    }
+];
