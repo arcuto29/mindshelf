@@ -26,9 +26,10 @@ const books = [
         isPublicDomain: true,
         contentType: "full",
         description: "The timeless 1937 classic on achieving success through the power of thought. FULL ORIGINAL TEXT included - this book is in the public domain.",
+        cover: "https://covers.openlibrary.org/b/isbn/0449214923-L.jpg",
         links: {
             buy: "https://www.amazon.com/Think-Grow-Rich-Napoleon-Hill/dp/0449214923",
-            borrow: "https://openlibrary.org/works/OL1066747W/Think_and_grow_rich",
+            borrow: "https://openlibrary.org/isbn/0449214923",
             audioFree: "https://librivox.org/think-and-grow-rich-by-napoleon-hill/",
             gutenberg: "https://www.gutenberg.org/ebooks/60093"
         },
@@ -47,9 +48,10 @@ const books = [
         isPublicDomain: true,
         contentType: "full",
         description: "The ancient Chinese military treatise on strategy, tactics, and philosophy. FULL TEXT - translated by Lionel Giles (1910, public domain).",
+        cover: "https://covers.openlibrary.org/b/isbn/1599869772-L.jpg",
         links: {
             buy: "https://www.amazon.com/Art-War-Sun-Tzu/dp/1599869772",
-            borrow: "https://openlibrary.org/works/OL875183W/The_Art_of_War",
+            borrow: "https://openlibrary.org/isbn/1599869772",
             audioFree: "https://librivox.org/the-art-of-war-by-sun-tzu/",
             gutenberg: "https://www.gutenberg.org/ebooks/132"
         },
@@ -68,9 +70,10 @@ const books = [
         isPublicDomain: true,
         contentType: "full",
         description: "Ancient Babylonian parables about money management and wealth building. FULL TEXT included - public domain classic.",
+        cover: "https://covers.openlibrary.org/b/isbn/1505339111-L.jpg",
         links: {
             buy: "https://www.amazon.com/Richest-Man-Babylon-George-Clason/dp/1505339111",
-            borrow: "https://openlibrary.org/works/OL1168007W/The_richest_man_in_Babylon",
+            borrow: "https://openlibrary.org/isbn/1505339111",
             audioFree: "https://librivox.org/the-richest-man-in-babylon-by-george-s-clason/",
             gutenberg: ""
         },
@@ -97,9 +100,10 @@ const books = [
         isPublicDomain: true,
         contentType: "full",
         description: "Full book: Build good habits, break bad ones. The four laws of behavior change explained with practical applications.",
+        cover: "https://covers.openlibrary.org/b/isbn/0735211299-L.jpg",
         links: {
             buy: "https://www.amazon.com/Atomic-Habits-Proven-Build-Break/dp/0735211299",
-            borrow: "https://openlibrary.org/works/OL19517924W/Atomic_Habits",
+            borrow: "https://openlibrary.org/isbn/0735211299",
             audioFree: "",
             official: "https://jamesclear.com/atomic-habits"
         },
@@ -118,9 +122,10 @@ const books = [
         isPublicDomain: true,
         contentType: "full",
         description: "Full book: How fixed vs growth mindset shapes every area of your life, and how to develop a growth mindset.",
+        cover: "https://covers.openlibrary.org/b/isbn/0345472322-L.jpg",
         links: {
             buy: "https://www.amazon.com/Mindset-Psychology-Carol-S-Dweck/dp/0345472322",
-            borrow: "https://openlibrary.org/works/OL5735067W/Mindset",
+            borrow: "https://openlibrary.org/isbn/0345472322",
             audioFree: "",
             official: ""
         },
@@ -139,9 +144,10 @@ const books = [
         isPublicDomain: true,
         contentType: "full",
         description: "Full book: Harness the extraordinary power within your subconscious mind to transform your reality.",
+        cover: "https://covers.openlibrary.org/b/isbn/0735204551-L.jpg",
         links: {
             buy: "https://www.amazon.com/Power-Your-Subconscious-Mind/dp/0735204551",
-            borrow: "https://openlibrary.org/works/OL2002024W/The_power_of_your_subconscious_mind",
+            borrow: "https://openlibrary.org/isbn/0735204551",
             audioFree: "",
             official: ""
         },
@@ -160,9 +166,10 @@ const books = [
         isPublicDomain: true,
         contentType: "full",
         description: "Full book: Master the 7 habits framework for personal and professional effectiveness.",
+        cover: "https://covers.openlibrary.org/b/isbn/1982137274-L.jpg",
         links: {
             buy: "https://www.amazon.com/Habits-Highly-Effective-People-Powerful/dp/1982137274",
-            borrow: "https://openlibrary.org/works/OL362683W/The_7_Habits_of_Highly_Effective_People",
+            borrow: "https://openlibrary.org/isbn/1982137274",
             audioFree: "",
             official: "https://www.franklincovey.com/the-7-habits/"
         },
@@ -181,9 +188,10 @@ const books = [
         isPublicDomain: true,
         contentType: "full",
         description: "Full book: Master your mind and defy the odds. The 40% rule, accountability mirror, and mental callusing techniques.",
+        cover: "https://covers.openlibrary.org/b/isbn/1544512287-L.jpg",
         links: {
             buy: "https://www.amazon.com/Cant-Hurt-Me-Master-Your/dp/1544512287",
-            borrow: "https://openlibrary.org/works/OL19980814W/Can%27t_Hurt_Me",
+            borrow: "https://openlibrary.org/isbn/1544512287",
             audioFree: "",
             official: "https://davidgoggins.com/"
         },
@@ -204,9 +212,10 @@ const books = [
         isPublicDomain: true,
         contentType: "full",
         description: "Full book: What the rich teach their kids about money. Assets vs liabilities, cash flow quadrant, and financial literacy.",
+        cover: "https://covers.openlibrary.org/b/isbn/1612681131-L.jpg",
         links: {
             buy: "https://www.amazon.com/Rich-Dad-Poor-Teach-Middle/dp/1612681131",
-            borrow: "https://openlibrary.org/works/OL509096W/Rich_Dad_Poor_Dad",
+            borrow: "https://openlibrary.org/isbn/1612681131",
             audioFree: "",
             official: "https://www.richdad.com/"
         },
@@ -225,9 +234,10 @@ const books = [
         isPublicDomain: true,
         contentType: "full",
         description: "Full book: The definitive guide to value investing. Margin of safety, Mr. Market, and defensive vs enterprising investor strategies.",
+        cover: "https://covers.openlibrary.org/b/isbn/0060555661-L.jpg",
         links: {
             buy: "https://www.amazon.com/Intelligent-Investor-Definitive-Investing-Essentials/dp/0060555661",
-            borrow: "https://openlibrary.org/works/OL2626044W/The_Intelligent_Investor",
+            borrow: "https://openlibrary.org/isbn/0060555661",
             audioFree: "",
             official: ""
         },
@@ -246,9 +256,10 @@ const books = [
         isPublicDomain: true,
         contentType: "full",
         description: "Full book: Timeless lessons on wealth, greed, happiness, and the behavioral side of finance.",
+        cover: "https://covers.openlibrary.org/b/isbn/0857197681-L.jpg",
         links: {
             buy: "https://www.amazon.com/Psychology-Money-Timeless-lessons-happiness/dp/0857197681",
-            borrow: "https://openlibrary.org/works/OL21583100W/The_Psychology_of_Money",
+            borrow: "https://openlibrary.org/isbn/0857197681",
             audioFree: "",
             official: "https://www.collaborativefund.com/blog/the-psychology-of-money/"
         },
@@ -267,9 +278,10 @@ const books = [
         isPublicDomain: true,
         contentType: "full",
         description: "Full book: The 7 baby steps to financial freedom. Debt snowball method and emergency fund strategies.",
+        cover: "https://covers.openlibrary.org/b/isbn/1595555277-L.jpg",
         links: {
             buy: "https://www.amazon.com/Total-Money-Makeover-Classic-Financial/dp/1595555277",
-            borrow: "https://openlibrary.org/works/OL2997048W/The_total_money_makeover",
+            borrow: "https://openlibrary.org/isbn/1595555277",
             audioFree: "",
             official: "https://www.ramseysolutions.com/"
         },
@@ -288,9 +300,10 @@ const books = [
         isPublicDomain: true,
         contentType: "full",
         description: "Full book: 6-week program for automating finances, conscious spending, and guilt-free money management.",
+        cover: "https://covers.openlibrary.org/b/isbn/1523505745-L.jpg",
         links: {
             buy: "https://www.amazon.com/Will-Teach-You-Rich-Second/dp/1523505745",
-            borrow: "https://openlibrary.org/works/OL13830838W/I_Will_Teach_You_to_Be_Rich",
+            borrow: "https://openlibrary.org/isbn/1523505745",
             audioFree: "",
             official: "https://www.iwillteachyoutoberich.com/"
         },
@@ -309,9 +322,10 @@ const books = [
         isPublicDomain: true,
         contentType: "full",
         description: "Full book: Crack the code to wealth through entrepreneurship. Sidewalk vs Slowlane vs Fastlane frameworks.",
+        cover: "https://covers.openlibrary.org/b/isbn/0984358102-L.jpg",
         links: {
             buy: "https://www.amazon.com/Millionaire-Fastlane-Crack-Wealth-Lifetime/dp/0984358102",
-            borrow: "https://openlibrary.org/works/OL16287092W/The_Millionaire_Fastlane",
+            borrow: "https://openlibrary.org/isbn/0984358102",
             audioFree: "",
             official: "https://www.themillionairefastlane.com/"
         },
@@ -332,9 +346,10 @@ const books = [
         isPublicDomain: true,
         contentType: "full",
         description: "Full book: Master trading psychology. Think in probabilities, manage risk, and develop the mindset of a consistently profitable trader.",
+        cover: "https://covers.openlibrary.org/b/isbn/0735201447-L.jpg",
         links: {
             buy: "https://www.amazon.com/Trading-Zone-Confidence-Discipline-Attitude/dp/0735201447",
-            borrow: "https://openlibrary.org/works/OL3348769W/Trading_in_the_zone",
+            borrow: "https://openlibrary.org/isbn/0735201447",
             audioFree: "",
             official: ""
         },
@@ -353,9 +368,10 @@ const books = [
         isPublicDomain: true,
         contentType: "full",
         description: "Full book: Key lessons from interviews with the world's top traders. Risk management, strategy development, and trading psychology.",
+        cover: "https://covers.openlibrary.org/b/isbn/1118273052-L.jpg",
         links: {
             buy: "https://www.amazon.com/Market-Wizards-Interviews-Top-Traders/dp/1118273052",
-            borrow: "https://openlibrary.org/works/OL3350024W/Market_Wizards",
+            borrow: "https://openlibrary.org/isbn/1118273052",
             audioFree: "",
             official: ""
         },
@@ -374,9 +390,10 @@ const books = [
         isPublicDomain: true,
         contentType: "full",
         description: "Full book: Chart patterns, indicators, Dow Theory, support/resistance, and comprehensive technical analysis methods.",
+        cover: "https://covers.openlibrary.org/b/isbn/0735200661-L.jpg",
         links: {
             buy: "https://www.amazon.com/Technical-Analysis-Financial-Markets-Comprehensive/dp/0735200661",
-            borrow: "https://openlibrary.org/works/OL4630215W/Technical_analysis_of_the_financial_markets",
+            borrow: "https://openlibrary.org/isbn/0735200661",
             audioFree: "",
             official: ""
         },
@@ -395,9 +412,10 @@ const books = [
         isPublicDomain: true,
         contentType: "full",
         description: "Full book: Developing winning attitudes. Self-discipline, psychology of price movement, and building a mental framework for trading.",
+        cover: "https://covers.openlibrary.org/b/isbn/0132157578-L.jpg",
         links: {
             buy: "https://www.amazon.com/Disciplined-Trader-Developing-Winning-Attitudes/dp/0132157578",
-            borrow: "https://openlibrary.org/works/OL3348770W/The_disciplined_trader",
+            borrow: "https://openlibrary.org/isbn/0132157578",
             audioFree: "",
             official: ""
         },
@@ -416,9 +434,10 @@ const books = [
         isPublicDomain: true,
         contentType: "full",
         description: "Full book: The complete guide to candlestick patterns - reversal patterns, continuation patterns, and how to combine with other analysis.",
+        cover: "https://covers.openlibrary.org/b/isbn/0735201811-L.jpg",
         links: {
             buy: "https://www.amazon.com/Japanese-Candlestick-Charting-Techniques-Contemporary/dp/0735201811",
-            borrow: "https://openlibrary.org/works/OL3480375W/Japanese_candlestick_charting_techniques",
+            borrow: "https://openlibrary.org/isbn/0735201811",
             audioFree: "",
             official: ""
         },
@@ -439,9 +458,10 @@ const books = [
         isPublicDomain: true,
         contentType: "full",
         description: "Full book: All 48 laws explained with historical context, modern applications, and defensive strategies.",
+        cover: "https://covers.openlibrary.org/b/isbn/0140280197-L.jpg",
         links: {
             buy: "https://www.amazon.com/48-Laws-Power-Robert-Greene/dp/0140280197",
-            borrow: "https://openlibrary.org/works/OL2670869W/The_48_laws_of_power",
+            borrow: "https://openlibrary.org/isbn/0140280197",
             audioFree: "",
             official: "https://powerseductionandwar.com/"
         },
@@ -460,9 +480,10 @@ const books = [
         isPublicDomain: true,
         contentType: "full",
         description: "Full book: All principles for handling people, making friends, winning people to your way of thinking, and being a leader.",
+        cover: "https://covers.openlibrary.org/b/isbn/0671027034-L.jpg",
         links: {
             buy: "https://www.amazon.com/How-Win-Friends-Influence-People/dp/0671027034",
-            borrow: "https://openlibrary.org/works/OL1069807W/How_to_Win_Friends_and_Influence_People",
+            borrow: "https://openlibrary.org/isbn/0671027034",
             audioFree: "",
             official: "https://www.dalecarnegie.com/"
         },
@@ -481,9 +502,10 @@ const books = [
         isPublicDomain: true,
         contentType: "full",
         description: "Full book: Rules for focused success in a distracted world. Deep work strategies, scheduling methods, and quitting shallow work.",
+        cover: "https://covers.openlibrary.org/b/isbn/1455586692-L.jpg",
         links: {
             buy: "https://www.amazon.com/Deep-Work-Focused-Success-Distracted/dp/1455586692",
-            borrow: "https://openlibrary.org/works/OL17354763W/Deep_Work",
+            borrow: "https://openlibrary.org/isbn/1455586692",
             audioFree: "",
             official: "https://calnewport.com/deep-work-rules-for-focused-success-in-a-distracted-world/"
         },
@@ -502,9 +524,10 @@ const books = [
         isPublicDomain: true,
         contentType: "full",
         description: "Full book: A counterintuitive approach to living. Choosing what to care about, embracing suffering, and finding better values.",
+        cover: "https://covers.openlibrary.org/b/isbn/0062457713-L.jpg",
         links: {
             buy: "https://www.amazon.com/Subtle-Art-Not-Giving-Counterintuitive/dp/0062457713",
-            borrow: "https://openlibrary.org/works/OL17602130W/The_Subtle_Art_of_Not_Giving_a_F*ck",
+            borrow: "https://openlibrary.org/isbn/0062457713",
             audioFree: "",
             official: "https://markmanson.net/"
         },
@@ -523,9 +546,10 @@ const books = [
         isPublicDomain: true,
         contentType: "full",
         description: "Full book: DEAL framework - Definition, Elimination, Automation, Liberation. Escape the 9-5 and design your ideal lifestyle.",
+        cover: "https://covers.openlibrary.org/b/isbn/0307465357-L.jpg",
         links: {
             buy: "https://www.amazon.com/4-Hour-Workweek-Escape-Live-Anywhere/dp/0307465357",
-            borrow: "https://openlibrary.org/works/OL8244511W/The_4-Hour_Workweek",
+            borrow: "https://openlibrary.org/isbn/0307465357",
             audioFree: "",
             official: "https://tim.blog/4-hour-workweek-tools/"
         },
@@ -544,9 +568,10 @@ const books = [
         isPublicDomain: true,
         contentType: "full",
         description: "Full book: The path to mastery - discovering your calling, ideal apprenticeship, mentor dynamics, and creative breakthroughs.",
+        cover: "https://covers.openlibrary.org/b/isbn/014312417X-L.jpg",
         links: {
             buy: "https://www.amazon.com/Mastery-Robert-Greene/dp/014312417X",
-            borrow: "https://openlibrary.org/works/OL16516252W/Mastery",
+            borrow: "https://openlibrary.org/isbn/014312417X",
             audioFree: "",
             official: "https://powerseductionandwar.com/"
         },
