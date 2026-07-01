@@ -502,3 +502,329 @@
         display: none;
     }
 }
+
+
+/* ========== ENGAGEMENT FEATURES ========== */
+
+/* Bionic Reading - bolds first half of words */
+.bionic-mode .reader-content p {
+    word-spacing: 2px;
+}
+.bionic-mode .reader-content b {
+    font-weight: 700;
+    color: inherit;
+}
+
+/* Focus Mode - one paragraph highlighted */
+.focus-mode .reader-content p {
+    opacity: 0.2;
+    transition: opacity 0.4s ease;
+}
+.focus-mode .reader-content p.focused {
+    opacity: 1;
+    background: rgba(108, 92, 231, 0.05);
+    padding: 16px;
+    border-radius: 12px;
+    border-left: 3px solid #6c5ce7;
+}
+
+/* Key Takeaway Cards */
+.takeaway-card {
+    background: linear-gradient(135deg, rgba(108, 92, 231, 0.08), rgba(0, 206, 201, 0.05));
+    border: 1px solid rgba(108, 92, 231, 0.2);
+    border-radius: 16px;
+    padding: 24px;
+    margin: 30px 0;
+    position: relative;
+    overflow: hidden;
+}
+.takeaway-card::before {
+    content: '💡';
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    font-size: 4rem;
+    opacity: 0.1;
+}
+.takeaway-card h4 {
+    color: #6c5ce7;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.takeaway-card p {
+    font-size: 1rem !important;
+    font-weight: 500;
+    line-height: 1.6 !important;
+    text-align: left !important;
+    margin: 0 !important;
+}
+
+/* Quote Highlight */
+.quote-highlight {
+    background: linear-gradient(135deg, rgba(253, 203, 110, 0.1), rgba(253, 203, 110, 0.05));
+    border-left: 4px solid #fdcb6e;
+    padding: 20px 24px;
+    margin: 24px 0;
+    border-radius: 0 12px 12px 0;
+    font-style: italic;
+    font-size: 1.1rem !important;
+    position: relative;
+}
+.quote-highlight::before {
+    content: '"';
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    font-size: 4rem;
+    color: #fdcb6e;
+    opacity: 0.3;
+    font-family: Georgia, serif;
+}
+
+/* XP & Gamification Bar */
+.xp-bar {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: rgba(0,0,0,0.05);
+    z-index: 99;
+    overflow: hidden;
+}
+.xp-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #6c5ce7, #00cec9, #fdcb6e);
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+    transition: width 0.5s ease;
+}
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+/* Reading Stats Panel */
+.reading-stats {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    padding: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+.stat-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: rgba(108, 92, 231, 0.08);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #6c5ce7;
+}
+.stat-pill i {
+    font-size: 0.75rem;
+}
+
+/* Level Up Animation */
+.level-up-toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    color: white;
+    padding: 30px 50px;
+    border-radius: 20px;
+    text-align: center;
+    z-index: 5000;
+    box-shadow: 0 20px 60px rgba(108, 92, 231, 0.4);
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.level-up-toast.active {
+    transform: translate(-50%, -50%) scale(1);
+}
+.level-up-toast .level-emoji {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 10px;
+}
+.level-up-toast h3 {
+    font-size: 1.3rem;
+    margin-bottom: 6px;
+}
+.level-up-toast p {
+    opacity: 0.8;
+    font-size: 0.9rem;
+}
+
+/* Speed Reader (RSVP) Mode */
+.speed-reader-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 15, 26, 0.97);
+    z-index: 3000;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.speed-reader-overlay.active {
+    display: flex;
+}
+.speed-reader-word {
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 700;
+    color: white;
+    text-align: center;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.speed-reader-word .highlight-letter {
+    color: #6c5ce7;
+}
+.speed-reader-controls {
+    margin-top: 40px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+.speed-reader-controls button {
+    padding: 12px 24px;
+    border-radius: 50px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+.speed-reader-controls button:hover {
+    background: #6c5ce7;
+    border-color: #6c5ce7;
+}
+.speed-reader-controls .wpm-display {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.85rem;
+}
+.speed-reader-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: transparent;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Reading Mode Toggle Buttons */
+.reading-modes {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.mode-btn {
+    padding: 8px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(0,0,0,0.1);
+    background: transparent;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: inherit;
+}
+.mode-btn:hover, .mode-btn.active {
+    background: #6c5ce7;
+    color: white;
+    border-color: #6c5ce7;
+}
+.reader-body[data-theme="dark"] .mode-btn {
+    border-color: rgba(255,255,255,0.15);
+    color: #e0e0e0;
+}
+
+/* Chapter Complete Card */
+.chapter-complete {
+    text-align: center;
+    padding: 40px;
+    margin-top: 40px;
+    background: linear-gradient(135deg, rgba(0, 206, 201, 0.05), rgba(108, 92, 231, 0.05));
+    border-radius: 20px;
+    border: 1px solid rgba(108, 92, 231, 0.1);
+}
+.chapter-complete .complete-emoji {
+    font-size: 3rem;
+    margin-bottom: 12px;
+}
+.chapter-complete h3 {
+    color: #6c5ce7;
+    margin-bottom: 8px;
+}
+.chapter-complete p {
+    color: inherit;
+    opacity: 0.7;
+    margin-bottom: 20px;
+    font-size: 0.9rem !important;
+    text-align: center !important;
+}
+.chapter-complete button {
+    padding: 12px 28px;
+    border-radius: 50px;
+    border: none;
+    background: linear-gradient(135deg, #6c5ce7, #00cec9);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+.chapter-complete button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(108, 92, 231, 0.3);
+}
+
+/* Streak counter */
+.streak-badge {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #fd79a8, #e84393);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 20px rgba(232, 67, 147, 0.3);
+    z-index: 50;
+    animation: bounceIn 0.5s ease;
+}
+@keyframes bounceIn {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
