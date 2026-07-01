@@ -85,6 +85,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderBooks();
     setupUploadZone();
     updateStorageInfo();
+
+    // Auto-open book if URL has ?open= parameter
+    const params = new URLSearchParams(window.location.search);
+    const openId = params.get('open');
+    if (openId) {
+        setTimeout(() => openBook(openId), 500);
+    }
 });
 
 function setupUploadZone() {

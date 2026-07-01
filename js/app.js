@@ -4,8 +4,9 @@ let currentView = 'grid';
 let isDarkMode = true;
 
 // Initialize
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
     loadCustomBooks();
+    await loadUploadedBooksToFrontPage();
     renderBooks();
     updateCategoryCounts();
     animateStats();
@@ -23,6 +24,67 @@ function loadCustomBooks() {
             books.push(book);
         }
     });
+}
+
+// Load uploaded books from IndexedDB and add them to the front page
+async function loadUploadedBooksToFrontPage() {
+    try {
+        const db = await new Promise((resolve, reject) => {
+            const request = indexedDB.open('MindShelfBooks', 2);
+            request.onerror = () => resolve(null);
+            request.onsuccess = () => resolve(request.result);
+            request.onupgradeneeded = (e) => {
+                const database = e.target.result;
+                if (!database.objectStoreNames.contains('books')) {
+                    database.createObjectStore('books', { keyPath: 'id' });
+                }
+            };
+        });
+        if (!db) return;
+
+        const uploadedBooks = await new Promise((resolve, reject) => {
+            const tx = db.transaction('books', 'readonly');
+            const store = tx.objectStore('books');
+            const request = store.getAll();
+            request.onsuccess = () => resolve(request.result);
+            request.onerror = () => resolve([]);
+        });
+
+        uploadedBooks.forEach(uploaded => {
+            const bookId = 'uploaded_' + uploaded.id;
+            if (!books.find(b => b.id === bookId)) {
+                books.push({
+                    id: bookId,
+                    title: uploaded.name,
+                    author: 'My Library',
+                    category: 'my-books',
+                    year: new Date(uploaded.dateAdded).getFullYear(),
+                    rating: 5.0,
+                    hasAudio: false,
+                    badge: 'my-book',
+                    color: uploaded.color || '#6c5ce7',
+                    isPublicDomain: true,
+                    contentType: 'uploaded',
+                    description: `${uploaded.type.toUpperCase()} file • ${formatFileSize(uploaded.size)}`,
+                    cover: '',
+                    fileType: uploaded.type,
+                    uploadedId: uploaded.id,
+                    links: { buy: '', borrow: '', audioFree: '', readFree: '' },
+                    chapters: []
+                });
+            }
+        });
+        db.close();
+    } catch (e) {
+        console.warn('Could not load uploaded books:', e);
+    }
+}
+
+function formatFileSize(bytes) {
+    if (!bytes) return '0 B';
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
 }
 
 // ===== RENDER BOOKS =====
@@ -68,7 +130,15 @@ function createBookCard(book) {
     // Use real cover image if available, fallback to gradient
     const coverHTML = book.cover 
         ? `<img src="${book.cover}" alt="${book.title}" onerror="this.parentElement.innerHTML='<div class=\\'book-cover-placeholder\\' style=\\'background:linear-gradient(135deg,${book.color},${book.color}cc)\\'><i class=\\'fas fa-book\\'></i><span class=\\'cover-title\\'>${book.title}</span><span class=\\'cover-author\\'>${book.author}</span></div>'">`
-        : `<div class="book-cover-placeholder" style="background:linear-gradient(135deg,${book.color},${book.color}cc)"><i class="fas fa-book"></i><span class="cover-title">${book.title}</span><span class="cover-author">${book.author}</span></div>`;
+        : `<div class="book-cover-placeholder" style="background:linear-gradient(135deg,${book.color},${book.color}cc)"><i class="fas fa-${book.fileType === 'pdf' ? 'file-pdf' : book.fileType === 'epub' ? 'book' : 'book'}"></i><span class="cover-title">${book.title}</span><span class="cover-author">${book.author}</span></div>`;
+
+    // Different actions for uploaded vs built-in books
+    const readAction = book.contentType === 'uploaded' 
+        ? `openUploadedBook('${book.uploadedId}')`
+        : `openReader(${book.id})`;
+    const listenAction = book.contentType === 'uploaded'
+        ? ''
+        : (book.hasAudio ? `<button class="book-action-btn btn-listen" onclick="openAudiobook(${book.id})"><i class="fas fa-headphones"></i> Listen</button>` : '');
 
     return `
         <div class="book-card" data-id="${book.id}" data-category="${book.category}">
@@ -76,13 +146,10 @@ function createBookCard(book) {
                 ${coverHTML}
                 ${badgeHTML}
                 <div class="book-actions">
-                    <button class="book-action-btn btn-read" onclick="openReader(${book.id})">
+                    <button class="book-action-btn btn-read" onclick="${readAction}">
                         <i class="fas fa-book-open"></i> Read
                     </button>
-                    ${book.hasAudio ? `
-                    <button class="book-action-btn btn-listen" onclick="openAudiobook(${book.id})">
-                        <i class="fas fa-headphones"></i> Listen
-                    </button>` : ''}
+                    ${listenAction}
                 </div>
             </div>
             <div class="book-info">
@@ -103,6 +170,7 @@ function createBookCard(book) {
 
 function getFilteredBooks() {
     if (currentFilter === 'all') return books;
+    if (currentFilter === 'my-books') return books.filter(b => b.contentType === 'uploaded');
     return books.filter(b => b.category === currentFilter);
 }
 
@@ -203,6 +271,11 @@ function openReader(bookId) {
 
 function openAudiobook(bookId) {
     window.location.href = `pages/audiobook.html?id=${bookId}`;
+}
+
+// Open uploaded book directly in browser
+function openUploadedBook(uploadedId) {
+    window.location.href = `pages/upload.html?open=${uploadedId}`;
 }
 
 

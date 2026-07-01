@@ -29,8 +29,8 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/0449214923-L.jpg",
         links: {
             buy: "https://www.amazon.com/Think-Grow-Rich-Napoleon-Hill/dp/0449214923",
-            borrow: "https://archive.org/search?query=think+and+grow+rich+napoleon+hill",
-            audioFree: "https://www.youtube.com/results?search_query=think+and+grow+rich+full+audiobook",
+            borrow: "https://archive.org/details/thinkgrowrichthe00hill",
+            audioFree: "https://archive.org/details/think-and-grow-rich-napoleon-hill-full-audiobook",
             readFree: "https://www.gutenberg.org/ebooks/60093"
         },
         chapters: []
@@ -51,8 +51,8 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/1599869772-L.jpg",
         links: {
             buy: "https://www.amazon.com/Art-War-Sun-Tzu/dp/1599869772",
-            borrow: "https://archive.org/search?query=art+of+war+sun+tzu",
-            audioFree: "https://www.youtube.com/results?search_query=the+art+of+war+sun+tzu+full+audiobook",
+            borrow: "https://archive.org/details/art_war_ps_librivox",
+            audioFree: "https://archive.org/details/art_war_ps_librivox",
             readFree: "https://www.gutenberg.org/ebooks/132"
         },
         chapters: []
@@ -103,8 +103,8 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/0735211299-L.jpg",
         links: {
             buy: "https://www.amazon.com/Atomic-Habits-Proven-Build-Break/dp/0735211299",
-            borrow: "https://archive.org/search?query=atomic+habits+james+clear",
-            audioFree: "https://www.youtube.com/results?search_query=atomic+habits+full+audiobook",
+            borrow: "https://archive.org/details/atomic-habits-james-clear-full-audiobook-bookclub-e-01",
+            audioFree: "https://archive.org/details/01-atomic-habits-by-james-clear-full-audiobook",
             readFree: ""
         },
         chapters: []
@@ -215,8 +215,8 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/1612681131-L.jpg",
         links: {
             buy: "https://www.amazon.com/Rich-Dad-Poor-Teach-Middle/dp/1612681131",
-            borrow: "https://archive.org/search?query=rich+dad+poor+dad",
-            audioFree: "https://www.youtube.com/results?search_query=rich+dad+poor+dad+full+audiobook",
+            borrow: "https://archive.org/details/RichDadPoorDadRobertKiyosakiAudiobookUnabridged",
+            audioFree: "https://archive.org/details/RichDadPoorDadRobertKiyosakiAudiobookUnabridged",
             readFree: ""
         },
         chapters: []
@@ -349,8 +349,8 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/0735201447-L.jpg",
         links: {
             buy: "https://www.amazon.com/Trading-Zone-Confidence-Discipline-Attitude/dp/0735201447",
-            borrow: "https://archive.org/search?query=trading+in+the+zone+mark+douglas",
-            audioFree: "https://www.youtube.com/results?search_query=trading+in+the+zone+full+audiobook",
+            borrow: "https://archive.org/details/trading-in-the-zone-mark-douglas",
+            audioFree: "https://archive.org/details/trading-in-the-zone-mark-douglas",
             readFree: ""
         },
         chapters: []
@@ -461,8 +461,8 @@ const books = [
         cover: "https://covers.openlibrary.org/b/isbn/0140280197-L.jpg",
         links: {
             buy: "https://www.amazon.com/48-Laws-Power-Robert-Greene/dp/0140280197",
-            borrow: "https://archive.org/search?query=48+laws+of+power+robert+greene",
-            audioFree: "https://www.youtube.com/results?search_query=48+laws+of+power+full+audiobook",
+            borrow: "https://archive.org/details/The48LawsOfPowerRobertGreeneAudiobook",
+            audioFree: "https://archive.org/details/The48LawsOfPowerRobertGreeneAudiobook",
             readFree: ""
         },
         chapters: []

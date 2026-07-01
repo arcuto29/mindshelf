@@ -1281,3 +1281,13 @@ a {
     background: var(--secondary);
     color: white;
 }
+
+
+
+/* My Books badge */
+.badge-my-book {
+    background: linear-gradient(135deg, #fd79a8, #e84393);
+    color: white;
+    font-size: 0.65rem;
+    letter-spacing: 0.5px;
+}
